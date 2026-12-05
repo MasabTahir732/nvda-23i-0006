@@ -1,0 +1,16 @@
+{
+  "uid": "nvda-mlops",
+  "title": "NVDA MLOps",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "15s",
+  "time": {"from": "now-1h", "to": "now"},
+  "panels": [
+    {"id": 1, "title": "Accepted predictions", "type": "timeseries", "gridPos": {"x": 0, "y": 0, "w": 12, "h": 8}, "targets": [{"expr": "nvda_predictions_total", "legendFormat": "{{status}}", "refId": "A"}]},
+    {"id": 2, "title": "Validation failures", "type": "timeseries", "gridPos": {"x": 12, "y": 0, "w": 12, "h": 8}, "targets": [{"expr": "nvda_data_validation_failures_total", "refId": "A"}]},
+    {"id": 3, "title": "Drift detected", "type": "stat", "gridPos": {"x": 0, "y": 8, "w": 8, "h": 7}, "targets": [{"expr": "nvda_drift_detected", "refId": "A"}]},
+    {"id": 4, "title": "Retraining outcomes", "type": "timeseries", "gridPos": {"x": 8, "y": 8, "w": 8, "h": 7}, "targets": [{"expr": "nvda_model_retrains_total", "legendFormat": "{{outcome}}", "refId": "A"}]},
+    {"id": 5, "title": "Submission failures", "type": "timeseries", "gridPos": {"x": 16, "y": 8, "w": 8, "h": 7}, "targets": [{"expr": "nvda_submission_failures_total", "refId": "A"}]},
+    {"id": 6, "title": "Prediction latency p95", "type": "timeseries", "gridPos": {"x": 0, "y": 15, "w": 24, "h": 8}, "targets": [{"expr": "histogram_quantile(0.95, sum by (le) (rate(nvda_prediction_latency_seconds_bucket[5m])))", "refId": "A"}]}
+  ]
+}

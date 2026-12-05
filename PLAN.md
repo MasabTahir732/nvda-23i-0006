@@ -1,6 +1,6 @@
 # Implementation stages and progress
 
-**Total: 8 stages. Stages 1-3 complete; Stage 4 core implemented and locally tested; Stage 5 drift detection complete.** Automated retraining/promotion/rejection are implemented and exercised on synthetic data. Remaining lifecycle edge verification, full monitoring, Docker/cloud execution and final submission are pending.
+**Total: 8 stages. Stages 1-3 complete; Stage 4 core implemented and locally tested; Stage 5 drift detection complete.** Automated retraining/promotion/rejection are implemented and exercised on synthetic data. Stage 6 monitoring configuration is in place; Docker boot and actual Slack alert delivery await local runtime credentials/tools.
 
 We complete and verify stages in order. At each milestone, update this tracker and report: stage number, completed work, verification results, remaining work and next stage. A stage is complete only when its exit evidence exists. Missing external inputs do not count as completed work; independent implementation can continue while waiting.
 
@@ -11,7 +11,7 @@ We complete and verify stages in order. At each milestone, update this tracker a
 | 3 | Model training, evaluation and MLflow | Real initial/subsequent runs, causal baseline comparison, reloadable model and manifest | Complete; both models reproduce archived holdout predictions |
 | 4 | FastAPI and autonomous replay worker | All five endpoints; mock replay; exact retries, receipts and restart recovery | Core complete locally; live replay pending instructor configuration |
 | 5 | Drift, retraining and model lifecycle | Automatic trigger, blocked-resume, passing promotion, rejection and fallback verified | Drift complete; promotion/rejection tested; remaining edge verification pending |
-| 6 | Compose, monitoring and Slack | Persistent full stack; real metrics/dashboard; actual redacted Slack delivery | Core API/MLflow Compose added; Docker and full monitoring verification pending |
+| 6 | Compose, monitoring and Slack | Persistent full stack; real metrics/dashboard; actual redacted Slack delivery | Five-service Compose, alerts and dashboard configured; YAML verified. Docker boot and Slack delivery pending |
 | 7 | CI, registry and free cloud deployment | Passing Actions, published image, working VM, restart test; seven-day availability evidence collected | Not started |
 | 8 | Exercise, final audit and submission | challenge.md, prompts/evidence, submission.json, accessible repository and frozen pushed SHA | Not started |
 
@@ -63,5 +63,5 @@ Sources checked 5 December 2026:
 - Stage 3: two genuine DVC-data training runs plus four candidate-comparison MLflow child runs. Both selected logistic regression. Full-data holdout: 55.24% accuracy, Brier 0.244228 versus baseline 0.249895, 248 samples. Initial-data holdout: Brier 0.245476 versus 0.245784, 196 samples. Reloaded artifacts reproduce predictions; see `evidence/training-verification.json`.
 - Stage 4: implemented API, automatic replay startup, SQLite pending decisions/receipts, identical retries, raw snapshot archives, central evidence outbox, invalid-data abstention and required metrics. Tests cover offline endpoints, four-key configuration, restart after lost receipt, duplicate protection and invalid data.
 - Stage 5: distribution KS checks and matured-outcome Brier checks are tested. Actual synthetic challenger training demonstrates promotion followed by rejection under the fixed gate. Blocked-resume and rollback code still need focused verification before claiming the whole stage complete.
-- Deployment: Dockerfile and two-service API/MLflow Compose exist; YAML parses. Docker is not installed in this terminal, so no image/Compose/cloud success is claimed. Full Prometheus/Grafana/Alertmanager and real Slack delivery remain Stage 6 work.
+- Deployment: Dockerfile and five-service API/MLflow/Prometheus/Grafana/Alertmanager Compose exist; YAML parses. The replay worker runs inside the one API instance. Docker is not installed in this terminal, so no image/Compose/cloud success or actual Slack delivery is claimed.
 - User has created a Slack workspace and invited the instructor. An incoming webhook and shared channel access are still needed.

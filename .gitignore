@@ -12,3 +12,4 @@ mlruns/
 mlflow.db
 evidence/runtime/
 .verification/
+.secrets/

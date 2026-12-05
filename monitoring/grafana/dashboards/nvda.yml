@@ -1,0 +1,7 @@
+apiVersion: 1
+providers:
+  - name: NVDA
+    type: file
+    folder: NVDA MLOps
+    options:
+      path: /etc/grafana/dashboards

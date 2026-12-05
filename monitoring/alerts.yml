@@ -1,0 +1,31 @@
+groups:
+  - name: nvda-service
+    rules:
+      - alert: NvdaServiceDown
+        expr: up{job="nvda-api"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: NVDA API cannot be scraped
+      - alert: NvdaDataValidationFailure
+        expr: increase(nvda_data_validation_failures_total[10m]) > 0
+        for: 0m
+        labels:
+          severity: warning
+        annotations:
+          summary: Invalid NVDA market data was received
+      - alert: NvdaDriftDetected
+        expr: nvda_drift_detected == 1
+        for: 0m
+        labels:
+          severity: warning
+        annotations:
+          summary: NVDA feature or prediction drift was detected
+      - alert: NvdaSubmissionFailure
+        expr: increase(nvda_submission_failures_total[10m]) > 0
+        for: 0m
+        labels:
+          severity: warning
+        annotations:
+          summary: NVDA submission to the instructor API failed

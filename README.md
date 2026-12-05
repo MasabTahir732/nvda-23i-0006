@@ -494,7 +494,7 @@ Before handoff, verify instructor access to:
 - GitHub Actions results, published image and any required private registry permissions.
 - Cloud API/access instructions and persistent replay evidence, including predictions, agent events and central receipts.
 
-**Slack is mandatory alert delivery**, separate from repository sharing and central prediction submission. The route is metrics -> Prometheus alert rule -> Alertmanager -> approved Slack channel. Configure the incoming webhook privately as `SLACK_WEBHOOK_URL`, trigger an actual data-quality or drift alert, and retain redacted evidence of rule firing, routing and delivery. A Slack account/channel alone is not proof. The README says the instructor arranges Slack test access before the lab, and also permits an approved destination or the student's test workspace. [Alertmanager integrations](https://prometheus.io/docs/alerting/latest/integrations/). No Slack message has been sent.
+**Slack is mandatory alert delivery**, separate from repository sharing and central prediction submission. The route is metrics -> Prometheus alert rule -> Alertmanager -> approved Slack channel. Keep the incoming webhook in `.secrets/slack_webhook_url` so the instructor's replacement `.env` cannot erase it. Trigger an actual data-quality or drift alert, and retain redacted evidence of rule firing, routing and delivery. A Slack account/channel alone is not proof. The README says the instructor arranges Slack test access before the lab, and also permits an approved destination or the student's test workspace. [Alertmanager integrations](https://prometheus.io/docs/alerting/latest/integrations/). No Slack message has been sent.
 
 ## Verified DVC retrieval (Stage 2 complete)
 
@@ -528,7 +528,7 @@ docker compose run --rm api python -m unittest discover -s tests -v
 docker compose run --rm api python -m src.train
 ```
 
-Dockerfile/Compose are written and YAML parses, but Docker is unavailable here, so the image build/Compose boot has not been verified. The current Compose includes API and MLflow only. Prometheus/Grafana/Alertmanager, Slack delivery, CI publication and cloud uptime are still required before final submission. Offline training works; replay CLI training is deliberately rejected until its visible-data command path is finished. Automatic drift training uses only the validated visible snapshot in a background worker.
+Dockerfile/Compose and the five-service monitoring configuration are written and YAML parses, but Docker is unavailable here, so image build/Compose boot has not been verified. An actual Slack alert, CI publication and cloud uptime are still required before final submission. Offline training works; replay CLI training is deliberately rejected until its visible-data command path is finished. Automatic drift training uses only the validated visible snapshot in a background worker.
 
 ## Stage 3 results and Stage 4/5 evidence
 
@@ -546,7 +546,9 @@ Agent state strings: STARTING, OFFLINE, WAITING, OPEN, CLOSED, FINISHED, ERROR. 
 2. Visit https://api.slack.com/apps and create an app for your workspace (name suggestion: NVDA MLOps Alerts).
 3. In the app, open Incoming Webhooks and enable Activate Incoming Webhooks.
 4. Select Add New Webhook to Workspace, choose the alerts channel and authorize.
-5. Copy the generated webhook URL into a private root `.env` as `SLACK_WEBHOOK_URL=...`. Never put the actual URL in README, Git or screenshots. `.env` is ignored; `.env.example` is the public template.
-6. The later monitoring integration must send a real alert through Prometheus -> Alertmanager -> Slack. Creating the webhook alone does not prove alert delivery. No Slack message has been sent by this assistant.
+5. Keep the webhook separate from the instructor's replaceable `.env`. In the repo root run `New-Item -ItemType Directory -Force .secrets` in PowerShell. Open `.secrets/slack_webhook_url` in your editor and paste the **URL alone on one line** (no `SLACK_WEBHOOK_URL=` and no quotes). This ignored folder is mounted read-only into Alertmanager, which uses `api_url_file`. Do not commit, screenshot or send the URL in chat.
+6. Set a private `GRAFANA_ADMIN_PASSWORD` in `.env` and run `docker compose up --build -d`. Verify `docker compose ps`, `http://localhost:8000/metrics`, Prometheus at `http://localhost:9090/targets`, Alertmanager at `http://localhost:9093`, and Grafana at `http://localhost:3000` (NVDA MLOps dashboard). The monitoring UIs bind only to localhost; use an SSH tunnel on a VM.
+7. Trigger a **real test alert** through Prometheus: from the host, run `docker compose stop api`, wait around 90 seconds for `NvdaServiceDown` to fire and the group delay to elapse, confirm the alert in Prometheus and a message in your Slack channel, then run `docker compose start api`. Record a redacted screenshot or timestamp in `evidence/`. This interrupts the API briefly; use an isolated test period, never an active replay. An alternative during replay is to wait for a genuine drift/data validation alert.
+8. Restart the stack with `docker compose down` then `docker compose up -d` and confirm Grafana, Prometheus, Alertmanager, MLflow and API state persist. `down` without `-v` preserves named volumes. Actual delivery and restart checks have not run in this workspace because Docker and the private webhook are not available here.
 
 [Slack's official incoming-webhook instructions](https://docs.slack.dev/messaging/sending-messages-using-incoming-webhooks/).
