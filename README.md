@@ -276,7 +276,7 @@ The full development CSV has columns `date,open,high,low,close,volume`. The priv
 
 ## Student implementation plan
 
-**Status: Stage 1 planning complete; Stage 2 in progress, 5 December 2026.** The instructor specification above is preserved. See [PLAN.md](PLAN.md) for verified progress and [stage evidence](evidence/stage-1.md). No trained model or deployment exists. Commands in the implementation plan are targets unless explicitly marked verified.
+**Status: Stages 1-2 complete; Stage 3 in progress, 5 December 2026.** The instructor specification above is preserved. See [PLAN.md](PLAN.md) for verified progress and [stage evidence](evidence/stage-1.md). No trained model or deployment exists. Commands in the implementation plan are targets unless explicitly marked verified.
 
 ### 1. Deliverable and requirement map
 
@@ -411,7 +411,7 @@ Use the same Compose stack on the chosen VM; no resources have been provisioned.
 
 ### Stage progress
 
-There are **8 stages**, tracked with completion evidence in [PLAN.md](PLAN.md). Stage 1 planning is complete; Stage 2 extraction/validation/features/labels/hash logic has 16 passing local tests; the supplied NVDA subset validates, while DVC versioning and recovery remain pending. Stages 3-8 have not started. Each stage report states completed work, verification, remaining work and next stage.
+There are **8 stages**, tracked with completion evidence in [PLAN.md](PLAN.md). Stages 1-2 are complete: 17 data tests pass, both DVC snapshots restore in fresh clones with matching hashes, and the full NVDA subset validates. Stage 3 training/MLflow is in progress; Stages 4-8 have not started. Each stage report states completed work, verification, remaining work and next stage.
 
 ### 8. Four-hour implementation and acceptance plan
 
@@ -439,7 +439,9 @@ The specification requires a plan retained in Git history and meaningful increme
 | `0bf671a` | Existing upstream commit | Instructor specification and environment example | Read during planning; no implementation present |
 | `66f4162` | Completed local commit | Initial plan, decisions, environment template, secret exclusions and current AI request log | Whitespace checks; [Stage 1 evidence](evidence/stage-1.md) |
 | `6661a70` | Completed local commit | Validation, causal features/labels and canonical hash | 13 tests passed at that commit; [Stage 2 evidence](evidence/stage-2.md) |
-| Pending | Stage 2 source integration | Extract and validate supplied multi-stock CSV | 16 tests pass; DVC remains pending |
+| `b76e7ca` | Completed local commit | Extract supplied NVDA data and document instructor access | 16 tests passed |
+| `f11b9bf` | Completed local commit | Initial 1,000-session DVC snapshot and packaged data | Initial snapshot recovered and hash verified |
+| `2a8a3fc` | Completed local commit | Expanded 1,259-session DVC snapshot and packaged data | Changed snapshot recovered and hash verified |
 
 Proposed future sequence (not completed):
 
@@ -476,7 +478,7 @@ python -m src.prepare_data ../all_stocks_5yr.csv
 python -m src.data data/nvda.csv
 ```
 
-The test command now passes 16 tests using fabricated fixtures. Extraction from the supplied parent-workspace CSV yields 1,259 valid NVDA rows and 1,238 labeled feature rows; the source remains unchanged. These real-data validation results do not establish model quality. See [Stage 2 evidence](evidence/stage-2.md) for requirement-by-requirement status. DVC snapshots and real-data results remain unverified; Compose/test/train deployment commands above remain planned. `.env.example` is the maintained template; upstream `env.example.txt` is retained as supplied.
+The Stage 2 data tests now pass 17 tests using fabricated fixtures. Extraction from the supplied parent-workspace CSV yields 1,259 valid NVDA rows and 1,238 labeled feature rows; the source remains unchanged. These real-data validation results do not establish model quality. See [Stage 2 evidence](evidence/stage-2.md) for requirement-by-requirement status. Both DVC snapshots and real-data validation are verified; Compose/test/train deployment commands above remain planned. `.env.example` is the maintained template; upstream `env.example.txt` is retained as supplied.
 
 ## Instructor access and Slack requirements
 
@@ -493,3 +495,15 @@ Before handoff, verify instructor access to:
 - Cloud API/access instructions and persistent replay evidence, including predictions, agent events and central receipts.
 
 **Slack is mandatory alert delivery**, separate from repository sharing and central prediction submission. The route is metrics -> Prometheus alert rule -> Alertmanager -> approved Slack channel. Configure the incoming webhook privately as `SLACK_WEBHOOK_URL`, trigger an actual data-quality or drift alert, and retain redacted evidence of rule firing, routing and delivery. A Slack account/channel alone is not proof. The README says the instructor arranges Slack test access before the lab, and also permits an approved destination or the student's test workspace. [Alertmanager integrations](https://prometheus.io/docs/alerting/latest/integrations/). No Slack message has been sent.
+
+## Verified DVC retrieval (Stage 2 complete)
+
+Both historical data versions are packaged as actual DVC objects in `artifacts/dvc-store`, with a relative default remote in `.dvc/config`. After cloning, install `requirements-data.txt` and run:
+
+```text
+python -m dvc pull
+python -m src.data data/nvda.csv
+python -m src.verify_data_versions
+```
+
+Use the project virtual environment's Python. The complete CSV restores without the original all-stock file or separate storage credentials. The verification command checks initial/changed revisions in separate fresh local clones with empty caches. See [Stage 2 evidence](evidence/stage-2.md), [version hashes](evidence/data-versions.json), and [recovery results](evidence/data-recovery.json). The packaged store must remain Git-tracked and byte-preserved. These are local verified commits; instructor access still requires pushing the submission repository. [DVC retrieval documentation](https://doc.dvc.org/command-reference/pull).

@@ -1,42 +1,47 @@
-# Stage 2: data pipeline evidence
+# Stage 2: complete data pipeline and DVC evidence
 
-Status: **in progress, not complete**. Date: 2026-12-05.
+Status: **complete**. Date: 2026-12-05. No cloud or instructor API credentials were used.
 
-| Assignment requirement | Implemented | Verification | Remaining |
-|---|---|---|---|
-| Correct CSV ingestion | Exact header, numeric parsing, integer volume preserved | CSV tests, including values beyond float integer precision | Run against instructor CSV |
-| Strict data validation | Dates, uniqueness, chronology, finite positive OHLC, consistent ranges and nonnegative integer volume | Invalid-data subcases and valid weekend gaps | Real dataset report |
-| No unsafe repair | Reject malformed snapshots without dropping or filling rows | Invalid middle row cannot bridge target transitions | Replay snapshot archiving belongs to Stage 4 |
-| Causal features | Return lags, trailing means/volatility, range, intraday return, volume ratio | Earlier features unchanged when future prices change | Verify real dataset coverage and numeric ranges |
-| Correct labels | Next visible session, ties DOWN, final row unlabeled, target date retained | Target/tie/unlabeled tests | Chronological fold purging/preprocessing in Stage 3 |
-| Canonical provenance | Stable date sort, received numeric types, exact JSON serialization and SHA-256 | Reference-byte equality, duplicate stability and NaN rejection | Use raw API payload before normalization in Stage 4 |
-| DVC versioning | Not implemented yet | No DVC result claimed | Install DVC; version real initial/changed snapshots; package and restore cache |
+| Assignment requirement | Delivered | Verification/evidence |
+|---|---|---|
+| Correct ingestion and normalization | Reproducible NVDA-only extraction from supplied multi-stock CSV; original untouched | `src/prepare_data.py`, `evidence/data-source.json` |
+| Data validation | Strict schema, dates, ordering/uniqueness, finite positive OHLC, valid ranges and integer volume | 17 passing data tests; `evidence/data-tests.json` |
+| Causal features and labels | Trailing features; next-session label, ties DOWN; final row unlabeled; explicit target observation date | Future-invariance, invalid-middle-row and boundary tests; real feature ranges recorded |
+| Input provenance | Canonical received-snapshot JSON hash function separate from CSV file SHA-256 | Reference-byte and stable-duplicate tests |
+| Initial DVC snapshot | 1,000 historical NVDA sessions through 2017-01-27, 979 labeled feature rows | Commit `f11b9bf`; `evidence/data-v1.json` |
+| Changed DVC snapshot | Complete 1,259 supplied NVDA sessions through 2018-02-07, 1,238 labeled feature rows | Commit `2a8a3fc`; `evidence/data-v2.json` |
+| Accessible data content | Both DVC objects packaged in Git under `artifacts/dvc-store`; relative default remote | No storage account or extra credentials needed beyond repository read access |
+| Reproducible retrieval | Separate fresh clones at both actual commits, with absent CSV and absent cache before pull | `evidence/data-recovery.json`: PASS; SHA-256 matches, validation passes, DVC status clean |
 
-Command executed: `python -m unittest discover -s tests -v`.
+These snapshots demonstrate a historical development update. They are not replay events or invented new observations. Both are derived from the original supplied file using an optional inclusive date cutoff. Exact Git revisions, DVC MD5 identifiers and SHA-256 values are in `evidence/data-versions.json`.
 
-Observed: **13 tests passed** under Python 3.14.0. All test bars are explicitly fabricated in `tests/test_data.py`; they are not instructor prices, training evidence or model-quality results. Stage 2 uses the standard library and needs no extra package installation. These tests are also discoverable by pytest when the deployment environment is added later.
+## Reproduce locally
 
-Local validation command: `python -m src.data data/nvda.csv`. This command exits with code 2 and a clear error when the file is missing or unsafe. On success it reports input rows/date range, labeled feature rows and the CSV file SHA-256. A CSV hash is explicitly distinct from a canonical replay snapshot hash.
+From the repository root, install `requirements-data.txt` in a project virtual environment, then run:
 
-## Required next input and DVC completion procedure
+```text
+python -m dvc pull
+python -m src.data data/nvda.csv
+python -m unittest discover -s tests -p test_data.py -v
+python -m unittest discover -s tests -p test_prepare_data.py -v
+python -m src.verify_data_versions
+```
 
-Place the original instructor CSV at `data/nvda.csv` (ignored by Git). Do not replace it with a public-provider download. Preserve its received bytes and record its SHA-256. Then:
+Use the virtual environment's Python. The last command clones this repository twice locally, retrieves the two committed data revisions, verifies hashes and writes `evidence/data-recovery.json`. It does not contact GitHub or the instructor API. The initial multi-stock source file is not required for DVC retrieval.
 
-1. Validate the original file and retain the report.
-2. Install a pinned DVC release in the project environment; initialize DVC normally (do not fabricate pointer files).
-3. Track the initial training snapshot in DVC and commit its pointer/metadata.
-4. Create a clearly documented changed snapshot using actual newly visible data, or an explicitly labeled historical subset/full-history development demonstration. Never invent replay bars or silently alter prices. Keep the original complete CSV intact.
-5. Track the changed version in a separate real commit and record both DVC hashes/revisions.
-6. Package permitted cache content or configure instructor-readable storage. Restore both revisions into a fresh checkout and compare actual hashes.
+To rebuild snapshots from the original supplied source:
 
-Only after these checks can Stage 2 be marked complete. No predictive-quality claim is made by these unit tests.
+```text
+python -m src.prepare_data ../all_stocks_5yr.csv --through 2017-01-27
+python -m src.prepare_data ../all_stocks_5yr.csv
+```
 
-## Correction and supplied-data integration
+The second command returns the workspace to the full dataset. If switching Git revisions manually, run `dvc pull` after checkout; Git alone changes pointers, not the working dataset.
 
-The prior inspection checked the cloned repository, missing the CSV one level above it. The source is `../all_stocks_5yr.csv`, not absent from the whole workspace. The source has 619,040 rows and an extra `Name` ticker column. `python -m src.prepare_data ../all_stocks_5yr.csv` filters **only NVDA**, drops `Name`, preserves received numeric text/order, validates before replacing output, and leaves the original intact.
+## Environment findings and remaining boundaries
 
-Observed real-data result: 1,259 valid NVDA rows from 2013-02-08 to 2018-02-07, yielding 1,238 labeled feature rows after the feature warm-up. Exact hashes and transformation are in `evidence/data-source.json`. The CSV itself does not declare its adjustment basis; no second price adjustment is applied, and confirmation is pending. Other stocks are not training inputs.
+DVC 3.67.1 is pinned in `requirements-data.txt`. On this Windows sandbox, DVC initialization initially failed because the default site cache pointed to protected ProgramData, then because the clone was owned by a different account. Commands succeeded under the repository-owning account with `DVC_SITE_CACHE_DIR` set to the repository's `.dvc/tmp/site-cache`. No global Git safety configuration was changed. The recovery script uses a temporary site cache inside each clone.
 
-After adding extraction tests, `python -m unittest discover -s tests -v` passes **16 tests**. Tests verify ticker filtering, preservation of the source and preservation of an existing destination on unsafe input. Real data also passes `python -m src.data data/nvda.csv`.
+Earlier CSV-missing statements were a search-scope error: the file is in the workspace parent of the clone. Its original SHA-256 is recorded. All 1,259 extracted NVDA rows validate; 1,239 feature rows include the final unlabeled date, leaving 1,238 supervised examples. The CSV does not declare its adjustment basis; retain supplied prices and do not perform a second adjustment. Instructor confirmation is still useful and does not change the completed validation/versioning behavior.
 
-The source file is available, so the next input is no longer a missing-CSV request. Stage 2 remains incomplete because DVC installation, two genuine snapshots/commits and cache restoration have not yet been demonstrated. Earlier pending entries in this record describe the previous checkpoint.
+Stage 3 owns scaler fitting within folds, split-boundary purging and predictive-quality experiments. Stage 4 owns raw API snapshot archiving. No model quality, replay success, cloud uptime or remote upload is claimed by Stage 2.

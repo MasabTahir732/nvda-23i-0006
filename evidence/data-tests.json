@@ -1,0 +1,55 @@
+{
+  "test_data.py": {
+    "exit_code": 0,
+    "output": "test_canonical_hash_preserves_received_number_types_and_duplicate_order (test_data.DataTests.test_canonical_hash_preserves_received_number_types_and_duplicate_order) ... ok\ntest_canonical_hash_rejects_nan (test_data.DataTests.test_canonical_hash_rejects_nan) ... ok\ntest_csv_validation_and_exact_integer_volume (test_data.DataTests.test_csv_validation_and_exact_integer_volume) ... ok\ntest_duplicate_and_reversed_dates (test_data.DataTests.test_duplicate_and_reversed_dates) ... ok\ntest_empty_and_missing_fields (test_data.DataTests.test_empty_and_missing_fields) ... ok\ntest_features_are_invariant_to_future_data (test_data.DataTests.test_features_are_invariant_to_future_data) ... ok\ntest_insufficient_history_has_no_examples (test_data.DataTests.test_insufficient_history_has_no_examples) ... ok\ntest_invalid_data_is_rejected_not_repaired (test_data.DataTests.test_invalid_data_is_rejected_not_repaired) ... ok\ntest_invalid_middle_row_cannot_bridge_labels (test_data.DataTests.test_invalid_middle_row_cannot_bridge_labels) ... ok\ntest_last_row_is_unlabeled_and_targets_are_next_sessions (test_data.DataTests.test_last_row_is_unlabeled_and_targets_are_next_sessions) ... ok\ntest_tie_is_down (test_data.DataTests.test_tie_is_down) ... ok\ntest_valid_and_weekend_gaps (test_data.DataTests.test_valid_and_weekend_gaps) ... ok\ntest_zero_volume_allowed_and_features_finite (test_data.DataTests.test_zero_volume_allowed_and_features_finite) ... ok\n\n----------------------------------------------------------------------\nRan 13 tests in 0.032s\n\nOK\n"
+  },
+  "test_prepare_data.py": {
+    "exit_code": 0,
+    "output": "test_filters_nvda_without_mutating_source (test_prepare_data.PreparationTests.test_filters_nvda_without_mutating_source) ... ok\ntest_snapshot_cutoff_and_empty_or_invalid_cutoff (test_prepare_data.PreparationTests.test_snapshot_cutoff_and_empty_or_invalid_cutoff) ... ok\ntest_source_cannot_be_overwritten (test_prepare_data.PreparationTests.test_source_cannot_be_overwritten) ... ok\ntest_unsafe_extraction_preserves_existing_output (test_prepare_data.PreparationTests.test_unsafe_extraction_preserves_existing_output) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.023s\n\nOK\n"
+  },
+  "real_features": {
+    "rows": 1239,
+    "ranges": {
+      "return_1": {
+        "min": -0.09272300469483574,
+        "max": 0.298066991294083
+      },
+      "return_2": {
+        "min": -0.11143451143451144,
+        "max": 0.2574328187535735
+      },
+      "return_5": {
+        "min": -0.1392491467576792,
+        "max": 0.36328759037922387
+      },
+      "mean_5": {
+        "min": -0.029171280361609965,
+        "max": 0.07014881366211467
+      },
+      "mean_20": {
+        "min": -0.009819437859283764,
+        "max": 0.01960333790985381
+      },
+      "volatility_5": {
+        "min": 0.0017095629922010448,
+        "max": 0.13007872560745445
+      },
+      "volatility_20": {
+        "min": 0.005484409433120639,
+        "max": 0.07050238551558437
+      },
+      "range": {
+        "min": 0.006668889629876602,
+        "max": 0.17212566844919786
+      },
+      "intraday_return": {
+        "min": -0.09190239164744451,
+        "max": 0.10640171047666946
+      },
+      "volume_ratio_20": {
+        "min": 0.19543900241718137,
+        "max": 5.391220512249502
+      }
+    }
+  }
+}

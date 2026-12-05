@@ -41,3 +41,9 @@ Record each failure, observed cause, fix, exact verification command/result, com
 ## Supplied CSV correction
 
 The initial missing-data statement was too broad: `all_stocks_5yr.csv` exists in the workspace parent of the clone. It has all-stock data, so the assignment's NVDA-only six-column contract requires an explicit ticker filter. Source and extraction hashes are recorded in `evidence/data-source.json`. All 1,259 NVDA rows pass strict validation. Keep the source unchanged and do not infer an adjustment policy from the filename. GitHub collaborator access, DVC artifact accessibility and Slack alert delivery are distinct requirements.
+
+## Stage 2 closure
+
+Use the first 1,000 NVDA rows for the initial version and all 1,259 rows for the changed version, explicitly as a historical development update. DVC objects are small enough to package directly in Git, providing instructor access without a separate paid store. `.gitattributes` prevents Git newline conversion on content-addressed objects. The default relative remote is `artifacts/dvc-store`; workspace CSVs and cache remain ignored. Actual DVC version IDs and hashes are recorded in `evidence/data-versions.json`.
+
+Windows DVC site-cache permissions and repository ownership caused initial failures. Re-running under the repository-owning account with a workspace-local site cache succeeded. Two independent fresh clones proved restoration; neither reused the original CSV/cache. No global Git configuration was changed.

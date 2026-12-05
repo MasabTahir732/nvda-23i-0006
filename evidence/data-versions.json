@@ -1,0 +1,20 @@
+[
+  {
+    "name": "initial",
+    "git_revision": "f11b9bf21fa3c44a8c1538d8f4684a9ff321a0dc",
+    "rows": 1000,
+    "sha256": "97f3e034be0f5deca56d32e47f10ab51bd24e6a5f8153ba2d6e28835e5484f24",
+    "dvc_md5": "a6181b943dfb39ad8afcdbbddb85365f",
+    "first_date": "2013-02-08",
+    "last_date": "2017-01-27"
+  },
+  {
+    "name": "changed",
+    "git_revision": "2a8a3fc49642e1cc6e8829dfe90ae15d9582a3b8",
+    "rows": 1259,
+    "sha256": "7d6111d0d9ec78b6b310038e1a65dd78ac76769dde5d3c96e46cdef531e17d48",
+    "dvc_md5": "42b763422347afac23e5491c4f9b03a7",
+    "first_date": "2013-02-08",
+    "last_date": "2018-02-07"
+  }
+]
