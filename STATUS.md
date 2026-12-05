@@ -1,7 +1,18 @@
 # Project status
 
-Last updated: 2026-12-05 (Asia/Karachi). This is the running checklist; update it after every verified milestone. Overall assignment progress is an estimate of **80%**, not a grading claim. The Render prediction demo is separately tracked below.
+Last updated: 2026-12-05 (Asia/Karachi). This is the running checklist; update it after every verified milestone. Overall assignment progress is an estimate of **90%**, not a grading claim. The Render prediction demo is separately tracked below.
 
+
+## Public deployment verified
+
+- Render URL: https://nvda-23i-0006.onrender.com; API docs at `/docs`.
+- Public health, readiness, agent status, metrics and docs returned 200. `/prediction/latest` correctly returned 404 before the first replay event. All 12 live prediction checks passed, including valid/invalid POST requests and model identity/hash. See `evidence/render-http-verification.json` and `evidence/render-deployment.json`.
+- Mode is offline until instructor connection configuration is supplied. No central evaluation predictions were sent during these checks.
+- GitHub backend run `47500415715` for `7f72d255d46ada1153a0657415053b44398fccf9` succeeded, including image tests and GHCR publication. Image: `ghcr.io/masabtahir732/nvda-23i-0006:sha-7f72d255d46ada1153a0657415053b44398fccf9` (also `latest`).
+- GitHub Slack workflow `47500080697` succeeded and its redacted evidence is exported in `evidence/github-slack`.
+- Repository variable `PUBLIC_SERVICE_URL` now points to the Render service. Hourly health/readiness evidence is configured; a complete week has not elapsed.
+- Added a root redirect to API docs after discovering that the bare URL returned 404. The next Render auto-deploy will include it.
+- Remaining: instructor's actual individualized exercise for `challenge.md`, later live replay with instructor URL/token/session, and the actual observation period. Render Free persistence/sleep constraints remain documented in `DECISIONS.md`.
 
 ## Latest verified delivery checkpoint
 

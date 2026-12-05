@@ -1,0 +1,24 @@
+{
+  "base_url": "https://nvda-23i-0006.onrender.com",
+  "checks_passed": [
+    "health",
+    "ready_and_expected_model",
+    "historical_example",
+    "prediction_contract",
+    "post_matches_packaged_example",
+    "model_matches_verified_artifact",
+    "insufficient_history",
+    "invalid_close",
+    "duplicate_date",
+    "missing_bars",
+    "null_bars",
+    "openapi"
+  ],
+  "prediction": {
+    "as_of": "2018-02-07",
+    "probability_up": 0.6306845580768224,
+    "direction": "UP",
+    "model_version": "nvda-7229fea7841b"
+  },
+  "model_sha256": "bfeec30509f753597d154b28ee3ae7aa97c17307494eefdf04a1835471be808b"
+}

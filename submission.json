@@ -9,5 +9,7 @@
   "prompt_log_path": "prompts.jsonl",
   "model_manifest_path": "evidence/model-manifest.json",
   "ci_workflow_path": ".github/workflows/backend.yml",
-  "challenge_path": "challenge.md"
+  "challenge_path": "challenge.md",
+  "service_url": "https://nvda-23i-0006.onrender.com",
+  "api_docs_url": "https://nvda-23i-0006.onrender.com/docs"
 }

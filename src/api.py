@@ -5,6 +5,7 @@ import os
 import threading
 
 from fastapi import Body, FastAPI, HTTPException, Response
+from fastapi.responses import RedirectResponse
 
 from src.data import InvalidData, feature_rows, load_csv, validate_bars
 from src.model import matrix, probability_up
@@ -35,6 +36,10 @@ def create_app(settings=None):
             agent.client.close()
 
     app = FastAPI(title="NVDA Market Intelligence",lifespan=lifespan)
+
+    @app.get("/", include_in_schema=False)
+    def index():
+        return RedirectResponse(url="/docs")
 
     @app.get("/health")
     def health():

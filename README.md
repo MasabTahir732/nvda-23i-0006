@@ -1,5 +1,7 @@
 # NVDA Market Intelligence
 
+**Live service:** https://nvda-23i-0006.onrender.com/docs
+
 An NVDA next-session direction prediction service for roll number **23i-0006**. The Python backend combines a supervised probability model, autonomous instructor replay, drift monitoring, background retraining and an auditable model lifecycle.
 
 ## Implementation plan

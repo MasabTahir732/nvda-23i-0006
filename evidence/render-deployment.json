@@ -1,0 +1,59 @@
+{
+  "timestamp_utc": "2026-12-05T08:56:01.154565+00:00",
+  "base_url": "https://nvda-23i-0006.onrender.com",
+  "endpoints": {
+    "/health": {
+      "http_status": 200,
+      "latency_seconds": 0.513,
+      "body": {
+        "status": "ok",
+        "roll_no": "23i-0006"
+      }
+    },
+    "/ready": {
+      "http_status": 200,
+      "latency_seconds": 0.427,
+      "body": {
+        "ready": true,
+        "model_version": "nvda-7229fea7841b"
+      }
+    },
+    "/agent/status": {
+      "http_status": 200,
+      "latency_seconds": 0.518,
+      "body": {
+        "roll_no": "23i-0006",
+        "last_event_id": null,
+        "state": "OFFLINE",
+        "last_action": "PROMOTE",
+        "model_version": "nvda-7229fea7841b",
+        "drift_detected": false,
+        "last_receipt_id": null
+      }
+    },
+    "/prediction/latest": {
+      "http_status": 404,
+      "latency_seconds": 0.402,
+      "body": {
+        "detail": "No prediction attempted yet"
+      }
+    },
+    "/metrics": {
+      "http_status": 200,
+      "latency_seconds": 0.415,
+      "body": "nvda_predictions_total{status=\"PREDICTED\"} 0\nnvda_predictions_total{status=\"ABSTAINED\"} 0\nnvda_data_validation_failures_total 0\nnvda_submission_failures_total 0\nnvda_model_retrains_total{outcome=\"promoted\"} 0\nnvda_model_retrains_total{outcome=\"rejected\"} 0\nnvda_model_retrains_total{outcome=\"failed\"} 0\nnvda_drift_detected 0\nnvda_prediction_latency_seconds_bucket{le=\"0.1\"} 0\nnvda_prediction_latency_seconds_bucket{le=\"0.5\"} 0\nnvda_prediction_latency_seconds_bucket{le=\"1\"} 0\nnvda_prediction_latency_seconds_bucket{le=\"5\"} 0\nnvda_prediction_latency_seconds_bucket{le=\"10\"} 0\nnvda_prediction_latency_seconds_bucket{le=\"30\"} 0\nnvda_prediction_latency_seconds_bucket{le=\"60\"} 0\nnvda_prediction_latency_seconds_bucket{le=\"+Inf\"} 0\nnvda_prediction_latency_seconds_sum 0\nnvda_prediction_latency_seconds_count 0"
+    },
+    "/docs": {
+      "http_status": 200,
+      "latency_seconds": 0.502,
+      "body": "\n    <!DOCTYPE html>\n    <html>\n    <head>\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <link type=\"text/css\" rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/swag"
+    },
+    "/": {
+      "http_status": 404,
+      "latency_seconds": 0.503,
+      "body": {
+        "detail": "Not Found"
+      }
+    }
+  }
+}
