@@ -271,3 +271,195 @@ Your grade is based on executed behavior and evidence, not on claims in document
 
 ### Replay data and recording
 The full development CSV has columns `date,open,high,low,close,volume`. The private replay continues after its final date. The instructor may introduce valid price-return, volatility or volume shifts and malformed records. During replay the API snapshot is authoritative; process its latest version rather than blindly appending duplicates. Submit a prediction or explicit abstention for every event via the authenticated API. A missed event is recorded as MISSED by the instructor, not submitted by students. The instructor will export one row per enrolled roll number and event, with the actual next-session direction, prediction, probability, status and provenance. Ground truth is computed by the instructor, never submitted by the student. Synthetic or invalid events are flagged and may be excluded from forecasting-skill marks; operational behavior remains assessable. No grading feedback is required before the lab ends. Live prediction collection takes place later at the announced session, not within the four-hour development period.
+
+---
+
+## Student implementation plan
+
+**Status: Stage 1 planning complete; Stage 2 starting, 5 December 2026.** The instructor specification above is preserved. See [PLAN.md](PLAN.md) for verified progress and [stage evidence](evidence/stage-1.md). No trained model or deployment exists. Commands in the implementation plan are targets unless explicitly marked verified.
+
+### 1. Deliverable and requirement map
+
+Build an unattended NVDA next-session direction service with probability output, reproducible training and auditable adaptation. Deliver an individual repository named `nvda-<ROLL_NO>`, its final pushed SHA, and a running deployment. The student's reported additional requirement is **at least seven consecutive days of cloud availability**; the written specification does not state this duration. Record the agreed start/end and keep the service running through replay and evidence collection if these occur later.
+
+| Requirement | Implementation and evidence to produce |
+|---|---|
+| Planning and decisions | This README, `PLAN.md`, `DECISIONS.md`, real incremental Git history and debugging records |
+| Data and DVC | Original instructor CSV plus genuinely changed snapshot, DVC revisions, hashes and retrievable cache |
+| Supervised ML | Causal features, chronological evaluation, probability output and measured baseline comparison |
+| MLflow | Initial and subsequent actual runs; parameters, metrics, artifacts, dataset revision, promotion lineage |
+| REST API | All five prescribed inspection endpoints on container port 8000 |
+| Autonomous agent | Event-driven policy with real tools, traces, automatic retraining and central evidence receipts |
+| Containers and CI | Persistent Compose stack; push tests/build; main/release image published with SHA tag to GHCR |
+| Monitoring | Real Prometheus metrics, provisioned Grafana panels, Alertmanager-to-Slack delivery evidence |
+| Tests | Leakage, validation, contracts, duplicates, restart recovery, promotion/rejection and fallback |
+| Submission | `challenge.md`, `prompts.jsonl`, `submission.json`, model manifest and accessible evidence |
+| Optional bonus | Minikube deployment and scaling only after the mandatory stack works |
+
+Airflow, an LLM, a customer UI and Kubernetes are not mandatory. Slack, central agent evidence and actual automatic model deployment are mandatory. Tool installation or configuration files alone do not satisfy the assessment.
+
+### 2. Architecture and selected tools
+
+| Component | Selected implementation | Reason |
+|---|---|---|
+| Language/API | Pinned Python dependencies; FastAPI, Pydantic, Uvicorn | Typed validation and straightforward required REST contracts |
+| Market client | HTTPX calling instructor endpoints only | Timeouts, bounded retries and exact authenticated contract |
+| Data/features | pandas, NumPy; explicit validation | Small daily OHLCV dataset; no extra data platform needed |
+| Model | scikit-learn StandardScaler + LogisticRegression; compare a small HistGradientBoostingClassifier | Fast CPU training, probabilities, linear/nonlinear comparison |
+| Data versioning | DVC with packaged cache for evaluator retrieval | No separate cloud credentials needed to reproduce the two snapshots |
+| Experiment tracking | MLflow service, explicit SQLite backend and persistent artifact directory | Genuine tracking with limited operational overhead |
+| Durable agent state | SQLite transactions, unique event keys and outbox tables | Survives restarts and supports idempotent submissions |
+| Orchestration | One deterministic replay worker with a background training subprocess | Actual tool selection without paid LLM keys; polling remains responsive |
+| Monitoring | Prometheus, Grafana, Alertmanager and Slack webhook | Required complete monitoring and alert route |
+| CI/registry | GitHub Actions and GHCR | Tests/build on push; immutable commit-tagged published image |
+| Hosting | Azure for Students credit-funded Ubuntu VM; Oracle Always Free fallback | Zero personal spending, retaining the required Compose deployment |
+
+Compose services: `api`, `agent`, `mlflow`, `prometheus`, `grafana`, `alertmanager`. API and agent use the same application image. Agent has exactly one active instance; scaling it without ownership coordination risks competing decisions. Persist SQLite state, data, models, MLflow metadata/artifacts, monitoring state and evidence in named volumes. The API reads the durable model manifest and latest decision. An immutable artifact plus an atomically replaced manifest publishes promotions; each serving process reloads and acknowledges the new version. Expose worker metrics to Prometheus internally as well as the prescribed API `/metrics` endpoint; define one authoritative source per counter to avoid double counting.
+
+```mermaid
+flowchart LR
+    CSV[Instructor CSV] --> DVC[DVC snapshots]
+    DVC --> TRAIN[Training and evaluation]
+    TRAIN --> ML[MLflow and model artifacts]
+    MARKET[Instructor replay API] <--> AGENT[Policy agent and durable outboxes]
+    AGENT --> TRAIN
+    ML --> GATE[Quality gate and atomic promotion]
+    GATE --> MODEL[Serving model manifest]
+    MODEL --> AGENT
+    AGENT --> STATE[SQLite and evidence volumes]
+    STATE --> API[FastAPI inspection API]
+    API --> PROM[Prometheus]
+    AGENT --> PROM
+    PROM --> GRAF[Grafana]
+    PROM --> ALERT[Alertmanager]
+    ALERT --> SLACK[Slack]
+```
+
+### 3. APIs and plug-and-play configuration
+
+**Do not use Yahoo Finance, Alpha Vantage or another market provider.** Offline reads only the instructor CSV and locally authored mock fixtures. Replay uses the instructor's `MARKET_API_URL` base URL with bearer authentication:
+
+| Method/path | Purpose |
+|---|---|
+| `GET /v1/session` | Session identity, phase, event, deadline and polling interval |
+| `GET /v1/bars?limit=750` | Current authoritative visible snapshot |
+| `POST /v1/predictions` | One accepted prediction/abstention per event; retain receipt |
+| `POST /v1/agent-events` | Drift checks, failures and complete model lifecycle evidence |
+
+Our FastAPI serves `GET /health`, `/ready`, `/prediction/latest`, `/metrics`, `/agent/status` with the exact minimum responses above. No public prediction-write endpoint is required. Document agent states `STARTING`, `WAITING`, `PROCESSING`, `CLOSED`, `FINISHED`, `ERROR`; persist actions using the instructor enum. Training status is separate so training never stops polling.
+
+Provide `.env.example` containing **all** required keys, including `MARKET_API_URL` (omitted from the runtime table above but explicitly required elsewhere), plus documented student defaults. Real `.env`, tokens and Slack webhook remain ignored. Explicitly map environment variables into each Compose service; a project `.env` alone does not inject them into a container. Instructor connection settings must never override frozen drift/promotion policy.
+
+Intended evaluator workflow after implementation:
+
+1. Check out the submitted SHA and recover the packaged DVC cache, CSV and initial model artifacts using the documented bootstrap procedure.
+2. Place the private instructor `.env` in the repository root. Mount the development CSV at the documented container path. Persist student-owned Slack configuration separately so replacing `.env` with four instructor keys does not erase it.
+3. Run `docker compose up --build -d`. If the four-key instructor file omits `DATA_MODE`, Compose will infer replay only when URL, token and session are all present; with none present default to offline. Partial credentials fail clearly; explicit `DATA_MODE` takes precedence. Test this behavior before submission.
+4. Replay starts automatically, loads a verified initial model or safely abstains when unavailable, and resumes pending outboxes. No manual forecast command or model selection.
+5. Inspect with `docker compose ps`, `docker compose logs`, and the five API endpoints. `docker compose down` preserves named volumes.
+
+Planned single commands: `docker compose run --rm api python -m pytest` and `docker compose run --rm api python -m src.train`. Training selects the mounted CSV offline and validated currently visible data in replay. Initial offline training/bootstrap must not require central credentials. Document exact artifact retrieval before calling this workflow plug-and-play.
+
+### 4. ML, data and causal evaluation
+
+Use return lags (1, 2, 5 sessions), trailing 5/20-session return means and volatility, intraday range, open-to-close return, and trailing volume ratios. Every feature at t uses observations no later than t. Fit preprocessing only on each training fold. Do not forward/backfill across malformed observations or drop invalid dates and accidentally create a different next-session target. Preserve the raw received snapshot before normalization, including repaired snapshot history.
+
+Label t as `close[t+1] > close[t]`, ties DOWN; the final visible row stays unlabeled. Exclude transitions with invalid endpoints or unknown adjacency. Use ordered 60/20/20 development partitions when sample size permits: compare models using walk-forward folds in the first 80%, reserve the last 20% for an untouched initial report. Purge boundary training labels whose next observation lies in validation/test. Freeze model/feature choices after development. Replay labels enter training only when their target bar becomes visible. `trained_through` is the latest observation date used in fitting, including label prices and preprocessing.
+
+Report Brier score (primary probability metric), accuracy, balanced accuracy when defined, coverage and sample counts. Compare against a past-only historical UP fraction, clipped to [0.05, 0.95], using at most 60 valid labeled transitions. Never promise profitable trading or a minimum accuracy without measured evidence. Do not tune on the private replay.
+
+DVC must contain two recoverable snapshots, not just two pointer files. Archive initial and changed CSV versions with actual hashes; package an accessible cache bundle and restoration instructions if data redistribution is permitted. Otherwise arrange instructor-readable storage before submission. MLflow logs each genuine training attempt, including rejected candidates, data/DVC identity, Git revision, training cutoff, metrics, feature schema and model artifact. SHA-256 the actual serialized model bytes. Compute input hashes using the specification's exact canonical JSON algorithm; do not substitute a CSV hash.
+
+### 5. Proposed drift and promotion policy
+
+These are **proposed engineering choices**, to verify on the supplied CSV and freeze in source before submission. Record any development change and reason in `DECISIONS.md`; runtime `.env` cannot tune them during replay.
+
+- Validate dates, uniqueness, chronology, finite positive prices, OHLC consistency, nonnegative integer volume and event identity. Malformed input raises data-quality evidence and a safe abstention; it is not statistical drift.
+- Data drift: compare the latest 30 valid observations with 120 preceding valid observations using two-sample KS tests on daily return, trailing volatility and `log1p(volume)`. Trigger when at least two features have KS statistic > 0.30 and p-value < 0.01. Insufficient history records `INSUFFICIENT_HISTORY` rather than invented drift.
+- Performance bias: after 30 newly matured valid predictions, trigger if their mean Brier exceeds the matched causal baseline by > 0.05. Exclude unobserved or invalid labels; do not treat them as losses for adaptation. Still report full operational coverage separately.
+- Each newly actionable detector episode creates one durable retraining request; persist deduplication per detector and clear the episode only when the detector clears or a new post-attempt measurement window forms. An ongoing blocked request resumes automatically when labels become sufficient.
+- Candidate uses up to 750 currently visible valid observations with at least 120 labeled examples; reserve the latest 30 labeled transitions as a chronological gate, with boundary purging and both classes in fitting. If requirements fail, record blocked training and retry on new safe labels.
+- On the same gate, evaluate the candidate, incumbent and causal baseline. Require finite probabilities, reloadable artifact, valid provenance, candidate Brier <= baseline Brier and at least 0.005 lower than incumbent Brier. A missing incumbent requires only the baseline and integrity gates. Record actual values and pass/fail for every criterion.
+- A passing candidate automatically becomes the actual serving version; keep the previous artifact. A failing candidate stays recorded in MLflow and leaves the incumbent serving. A post-promotion load/integrity failure restores the last verified artifact and emits evidence. If no safe model exists, abstain with the prescribed reason.
+
+This gate intentionally favors stable improvements and may reject many candidates; demonstrate a genuine pass and rejection using controlled development fixtures, clearly separated from real NVDA evaluation. Freeze final thresholds only after testing sensitivity and recording the rationale. Training runs in the background; prediction uses the incumbent while safe, otherwise submits a justified abstention before deadline.
+
+### 6. Replay reliability and evidence
+
+For every new OPEN, fetch the authoritative bars and verify session/event/as_of identity; re-poll on a race. Never calculate the next trading date yourself. Archive input, validate, settle matured outcomes, check drift, select predict/abstain, and persist the exact payload **before** POST. Use a SQLite unique key `(session_id, roll_no, event_id)` and durable outbox. After timeout, resend the identical envelope; acceptance requires a server receipt. Maintain the required per-attempt `predictions.jsonl` and local `agent_events.jsonl`.
+
+Retry network/503/429 only within the relevant deadline and honor Retry-After. Treat 401/403 as configuration failures; 422 as contract failures; 409 as stale/conflict requiring reconciliation rather than a changed prediction. Persist central evidence payloads with unique evidence IDs and receipts in `agent_receipts.jsonl`; upload asynchronously so evidence does not delay forecasts. Send DRIFT_CHECK for every processed event plus all required validation and lifecycle records. FINISHED retrieves final bars, settles valid outcomes, stops forecasts, and continues outstanding evidence delivery until `evidence_deadline_utc`. Do not invent MISSED or submit truth.
+
+### 7. Free cloud hosting and seven-day operation
+
+**Budget: zero personal spending.** Paid DigitalOcean is no longer selected. Preferred hosting is an eligible **Azure for Students** subscription: $100 credit valid for 12 months, no credit card required. Use the credit for a modest Ubuntu VM (target at least 2 vCPU/4 GiB RAM, subject to load tests) and account for disk/network costs as well as compute. Check the account's actual eligibility, remaining credit and combined estimate before deployment; do not upgrade to paid billing. [Azure for Students](https://azure.microsoft.com/en-us/free/students).
+
+Fallback: **Oracle Always Free Ampere A1**, currently 2 OCPUs/12 GB total for Always Free tenancies. Provision only within displayed free quotas. Home-region capacity can be unavailable and Oracle may reclaim idle VMs. ARM-compatible application/supporting images and CI builds must be verified. This is a free-tier candidate, not a guaranteed seven-day uptime promise. [Oracle Always Free documentation](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm).
+
+Another eligible option is **Google Cloud's $300/90-day free trial** with a sufficiently sized VM. Remain on the trial account without a paid upgrade and ensure credit/expiry covers replay; resources stop when the trial ends or credit is exhausted. This is temporary credit-funded hosting. [Google Cloud Free Program](https://docs.cloud.google.com/free/docs/free-cloud-features).
+
+**Render and Koyeb free web instances are not selected for the complete stack.** Render sleeps after 15 minutes without inbound traffic and free services have no persistent disk. Koyeb free instances have 512 MB RAM, scale to zero after one hour without traffic and do not support persistent volumes. Those restrictions conflict with our unattended polling and durable-state design. [Render limitations](https://render.com/docs/free), [Koyeb limitations](https://www.koyeb.com/docs/reference/instances).
+
+Use the same Compose stack on the chosen VM; no resources have been provisioned. A university-provided cloud VM is also acceptable if the instructor supplies one with sufficient resources and access.
+
+- Pin dependency and supporting image versions/digests; recover data/models and supply private environment settings before starting.
+- Configure restart policies, Docker startup, persistent volumes, health checks and worker heartbeat alerts. Test restart recovery and serving-model reload under training load.
+- Keep MLflow, Prometheus and Alertmanager private; restrict Grafana. Preserve host port 8000 for evaluator access through firewall allowlisting or SSH. Add HTTPS if a public URL is required. The replay client needs outbound HTTPS.
+- Provision Grafana panels and actual Alertmanager-to-Slack alerts. Preserve redacted delivery evidence.
+- Back up state consistently and artifacts off the VM; test restoration. Never delete assessment volumes with `docker compose down -v`.
+- Collect UTC start/end, external uptime observations, access instructions, pinned image digest and incident records for at least seven consecutive days. Keep the deployment through replay/evidence collection if later. Confirm when the instructor wants that week to begin.
+
+### Stage progress
+
+There are **8 stages**, tracked with completion evidence in [PLAN.md](PLAN.md). Stage 1 planning is complete; Stage 2 is starting with real-data verification pending. Stages 3-8 have not started. Each stage report states completed work, verification, remaining work and next stage.
+
+### 8. Four-hour implementation and acceptance plan
+
+| Minutes | Work | Exit evidence |
+|---|---|---|
+| 0-15 | Save initial plan, decisions, configuration contract, prompt log | Initial planning commit |
+| 15-50 | CSV validation, causal labels/features, DVC snapshots | Leakage/quality tests and recoverable versions |
+| 50-90 | Baseline, models, chronological evaluation, MLflow | Actual initial/subsequent runs and model manifest |
+| 90-140 | API, mock replay, durable agent, receipts and evidence outboxes | Autonomous multi-event mock run and restart recovery |
+| 140-175 | Drift, background retraining, gate and reload | Automatic pass, rejection, blocked-resume and fallback tests |
+| 175-205 | Compose persistence, monitoring, Slack | Fresh stack boot and actual redacted alert receipt |
+| 205-225 | GitHub Actions, SHA-tagged GHCR image, cloud smoke test | Successful CI/publication and reachable VM |
+| 225-240 | Individual exercise, evidence audit, documentation and freeze | `challenge.md`, final pushed SHA and submission manifest |
+
+Prepare permitted cloud/Docker/Slack infrastructure before the clock; follow instructor rules about when solution work may begin. This is an aggressive schedule. Preserve mandatory behavior before attempting Kubernetes or extra model families. The CSV and exercise are not yet available, so neither can be completed honestly now.
+
+Acceptance tests must cover: offline makes zero central requests; four-key replay configuration starts automatically; invalid OHLC/duplicates/future labels; exact probability/direction/hash contracts; event races; identical retry after lost receipt; restart before/after acceptance; deadlines and 429; rejected/passing candidates and serving reload; blocked retraining resumes; final label settlement and evidence cutoff; DVC recovery on a fresh checkout; real MLflow runs; required metrics and actual Slack delivery; no secrets in logs or published artifacts.
+
+### 9. Commit details and documentation discipline
+
+The specification requires a plan retained in Git history and meaningful incremental commits. It does **not** require pasting every diff into README. Maintain this human-readable ledger with actual SHA, scope, validation result and evidence link when each change exists. Use `git log --oneline --reverse` to audit the complete history. Do not manufacture commits or claim a test passed before running it.
+
+| Actual SHA | Status | Scope | Validation/evidence |
+|---|---|---|---|
+| `0bf671a` | Existing upstream commit | Instructor specification and environment example | Read during planning; no implementation present |
+| Pending | Local documentation changes, uncommitted | Student plan and rationale | Documentation consistency checks only |
+
+Proposed future sequence (not completed):
+
+1. `docs: record initial plan and architecture decisions`
+2. `feat: validate and version causal training data`
+3. `feat: train and track evaluated probability models`
+4. `feat: add inspection API and persistent replay agent`
+5. `feat: automate drift retraining and safe model promotion`
+6. `ops: add persistent compose monitoring and Slack alerts`
+7. `ci: test build and publish commit-tagged image`
+8. `docs: record cloud verification challenge and final evidence`
+
+Each commit description should explain the concrete behavior and tests actually run. Keep debugging failures and fixes in `DECISIONS.md`, plan evolution in `PLAN.md`, and actual redacted AI requests/responses in `prompts.jsonl`. The final SHA belongs in the external submission, not in a self-referential `submission.json`. Fill every required manifest field from actual artifacts; no placeholder model hashes or fake receipts.
+
+### 10. Inputs still needed and limitations
+
+Needed before execution: instructor CSV, actual roll number, individual submission repository, cloud account/budget, Slack test destination, and the individualized exercise. Later replay needs the four instructor connection settings and announced event/evidence times. Confirm whether the reported seven-day availability begins at submission or replay and what cloud access the evaluator expects; implementation can proceed with the design above meanwhile.
+
+Predictive skill is uncertain, this is not investment advice, one VM has a single point of failure, and a four-hour build requires strict scope. Reliable evidence and safe operation matter even when forecasts are wrong. Source and decision thresholds freeze at submission; only connection configuration and autonomous data/model state may change afterward.
+
+### 11. Reference documentation
+
+- [Docker Compose environment handling](https://docs.docker.com/compose/how-tos/environment-variables/) and [precedence](https://docs.docker.com/compose/how-tos/environment-variables/envvars-precedence/): explicitly map variables and test instructor-file replacement.
+- [MLflow self-hosting](https://mlflow.org/docs/latest/self-hosting/): use persistent metadata and artifacts with an explicitly configured backend.
+- [Azure for Students](https://azure.microsoft.com/en-us/free/students), [Oracle Always Free](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm), and [Google Cloud Free Program](https://docs.cloud.google.com/free/docs/free-cloud-features): verify eligibility and quotas before deployment.
