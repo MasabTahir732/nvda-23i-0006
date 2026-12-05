@@ -67,3 +67,7 @@ The user selected Render Free. The current Blueprint builds the full replay back
 The full image passed 35 tests. Regression testing found that rollback attempted to read the damaged serving pointer while preserving a fallback; the fix skips remembering the failed pointer during rollback and holds the registry lock through recovery. Separate-container tests recover an original accepted receipt after a simulated lost response without changing the stored payload or double-counting acceptance.
 
 Alertmanager initially could not read the private webhook because the file was mode 600 under a mode 700 directory. A supplementary group and directory/file modes 750/640 allow the non-root process to read the read-only secret mount. A real Prometheus service-down alert subsequently produced one Slack notification with zero notification failures. Webhooks remain outside source and are also supplied through the encrypted GitHub repository secret.
+
+## CI publication verification
+
+The first GitHub run (`47499960995`, source `b703ddf`) built the full image and passed tests, then uploaded layers but received a registry denial at the final manifest. The job token was confirmed to have `packages: write`. The next verification builds and publishes only the tested `linux/amd64` image without extra BuildKit provenance, using Docker's single-platform push option. This is an experiment to isolate manifest-format handling; a permission cause is not ruled out until the rerun succeeds.

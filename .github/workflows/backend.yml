@@ -15,7 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - name: Build full replay backend
-        run: docker build --build-arg SOURCE_COMMIT="$GITHUB_SHA" -t nvda-ci:test .
+        run: docker build --platform linux/amd64 --provenance=false --build-arg SOURCE_COMMIT="$GITHUB_SHA" -t nvda-ci:test .
       - name: Test the built image
         run: docker run --rm --tmpfs /tmp nvda-ci:test python -m unittest discover -s tests -v
       - name: Log in to GHCR
@@ -32,5 +32,5 @@ jobs:
           image="ghcr.io/${GITHUB_REPOSITORY,,}"
           docker tag nvda-ci:test "$image:sha-$GITHUB_SHA"
           docker tag nvda-ci:test "$image:latest"
-          docker push "$image:sha-$GITHUB_SHA"
-          docker push "$image:latest"
+          docker push --platform linux/amd64 "$image:sha-$GITHUB_SHA"
+          docker push --platform linux/amd64 "$image:latest"

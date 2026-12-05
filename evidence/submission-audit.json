@@ -1,0 +1,10 @@
+{
+  "timestamp_utc": "2026-12-05T08:37:40.669089+00:00",
+  "source_commit": "b703ddfbd3a89f50c22ca72eeacf5ff415622131",
+  "submission_keys_valid": true,
+  "referenced_paths_exist": true,
+  "model_checksum_valid": true,
+  "prompt_jsonl_schema_valid": true,
+  "individualized_exercise_received": false,
+  "actual_week_of_availability_collected": false
+}
