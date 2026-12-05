@@ -5,8 +5,10 @@ __pycache__/
 *.py[cod]
 .venv/
 .pytest_cache/
-data/
+/data/*.csv
+/data/*.tmp
 models/
 mlruns/
 mlflow.db
 evidence/runtime/
+.verification/

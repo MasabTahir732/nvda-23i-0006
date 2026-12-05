@@ -1,0 +1,7 @@
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.jsonl text eol=lf
+*.dvc text eol=lf
+# DVC objects are content-addressed: Git must never change their bytes.
+artifacts/dvc-store/** -text

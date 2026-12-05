@@ -39,6 +39,19 @@ class PreparationTests(unittest.TestCase):
             with self.assertRaises(InvalidData):
                 extract_nvda(source, source)
 
+    def test_snapshot_cutoff_and_empty_or_invalid_cutoff(self):
+        with tempfile.TemporaryDirectory() as folder:
+            source, output = Path(folder) / "source.csv", Path(folder) / "nvda.csv"
+            source.write_text(HEADER + "2025-01-02,20,22,19,21,23,NVDA\n"
+                              + "2025-01-03,21,23,20,22,24,NVDA\n")
+            report = extract_nvda(source, output, "2025-01-02")
+            self.assertEqual(report["rows"], 1)
+            self.assertEqual(report["available_nvda_rows"], 2)
+            self.assertEqual(load_csv(output)[-1]["date"], "2025-01-02")
+            for cutoff in ("2025-01-01", "bad", "20250102"):
+                with self.assertRaises(InvalidData):
+                    extract_nvda(source, output, cutoff)
+
 
 if __name__ == "__main__":
     unittest.main()

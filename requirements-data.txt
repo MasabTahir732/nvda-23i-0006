@@ -1,0 +1,2 @@
+# Stage 2 data tooling. Later runtime/model dependencies are added in Stage 3.
+dvc==3.67.1
