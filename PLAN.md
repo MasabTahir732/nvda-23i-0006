@@ -7,7 +7,7 @@ We complete and verify stages in order. At each milestone, update this tracker a
 | Stage | Scope | Completion evidence | Status |
 |---|---|---|---|
 | 1 | Requirements, architecture, free hosting and planning records | README/PLAN/DECISIONS agree; current AI request logged; initial planning commit | Complete |
-| 2 | Data validation, causal features/labels and DVC | Instructor CSV validated; two recoverable snapshots; leakage and quality checks pass | In progress; real CSV missing |
+| 2 | Data validation, causal features/labels and DVC | Instructor CSV validated; two recoverable snapshots; leakage and quality checks pass | In progress; supplied NVDA subset validated; DVC pending |
 | 3 | Model training, evaluation and MLflow | Real initial/subsequent runs, causal baseline comparison, reloadable model and manifest | Not started |
 | 4 | FastAPI and autonomous replay worker | All five endpoints; mock replay; exact retries, receipts and restart recovery | Not started |
 | 5 | Drift, retraining and model lifecycle | Automatic trigger, blocked-resume, passing promotion, rejection and fallback verified | Not started |
@@ -36,7 +36,7 @@ Sources checked 5 December 2026:
 ## Inputs and dependencies
 
 - Stage 1: select an available free account route; actual roll number and eventual individual repository are needed for final identity configuration.
-- Stage 2/3 real-data completion: instructor NVDA CSV. Synthetic fixtures may test software but cannot substitute for real-data experiments.
+- Stage 2/3 data: supplied `../all_stocks_5yr.csv` contains 619,040 multi-stock rows. NVDA extraction produces 1,259 valid rows, 2013-02-08 through 2018-02-07. Original file is preserved. Confirm adjustment basis with instructor; do not re-adjust prices. DVC recovery and training remain pending.
 - Stage 6: approved Slack webhook supplied privately.
 - Stage 7: user-accessible eligible cloud account; no password/token should be pasted into committed files.
 - Stage 8: instructor's individualized exercise and submission instructions.
@@ -52,4 +52,6 @@ Sources checked 5 December 2026:
 ## Stage reports
 
 - Stage 1: planning/configuration records complete; see `evidence/stage-1.md`. Earlier AI conversation export remains a final-audit task.
-- Stage 2: validation, causal features/labels and canonical hashes implemented; 13 local tests passed. Real CSV and DVC snapshots/cache recovery remain pending. See `evidence/stage-2.md`.
+- Stage 2: supplied multi-stock CSV located in parent workspace; reproducible NVDA extraction and validation complete, 1,259 rows / 1,238 labeled feature rows. All 16 tests pass. DVC snapshots/cache recovery remain pending. See `evidence/stage-2.md`.
+
+- Access requirement: create/use the individual submission repository, invite instructor as collaborator, and verify acceptance. Repository access must also cover or link to readable DVC data, model artifacts, CI/image and evidence. Slack is the separate operational alert destination (Stage 6).

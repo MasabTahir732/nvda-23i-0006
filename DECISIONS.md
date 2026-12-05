@@ -37,3 +37,7 @@ Record each failure, observed cause, fix, exact verification command/result, com
 - Leave insufficient-history features empty; a later serving layer must handle this as insufficient data rather than invent observations. A zero-volume window uses ratio zero, which is finite and causal.
 - Retain label target dates so Stage 3 can purge training transitions that overlap validation. The feature-level leakage checks do not replace training-fold leakage checks.
 - No CSV is present; real DVC snapshots and model evaluation cannot be claimed. Docker is unavailable on PATH; later Compose verification requires Docker installation.
+
+## Supplied CSV correction
+
+The initial missing-data statement was too broad: `all_stocks_5yr.csv` exists in the workspace parent of the clone. It has all-stock data, so the assignment's NVDA-only six-column contract requires an explicit ticker filter. Source and extraction hashes are recorded in `evidence/data-source.json`. All 1,259 NVDA rows pass strict validation. Keep the source unchanged and do not infer an adjustment policy from the filename. GitHub collaborator access, DVC artifact accessibility and Slack alert delivery are distinct requirements.

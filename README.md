@@ -411,7 +411,7 @@ Use the same Compose stack on the chosen VM; no resources have been provisioned.
 
 ### Stage progress
 
-There are **8 stages**, tracked with completion evidence in [PLAN.md](PLAN.md). Stage 1 planning is complete; Stage 2 validation/features/labels/hash logic has 13 passing local tests; real CSV and DVC recovery verification remain pending. Stages 3-8 have not started. Each stage report states completed work, verification, remaining work and next stage.
+There are **8 stages**, tracked with completion evidence in [PLAN.md](PLAN.md). Stage 1 planning is complete; Stage 2 extraction/validation/features/labels/hash logic has 16 passing local tests; the supplied NVDA subset validates, while DVC versioning and recovery remain pending. Stages 3-8 have not started. Each stage report states completed work, verification, remaining work and next stage.
 
 ### 8. Four-hour implementation and acceptance plan
 
@@ -438,7 +438,8 @@ The specification requires a plan retained in Git history and meaningful increme
 |---|---|---|---|
 | `0bf671a` | Existing upstream commit | Instructor specification and environment example | Read during planning; no implementation present |
 | `66f4162` | Completed local commit | Initial plan, decisions, environment template, secret exclusions and current AI request log | Whitespace checks; [Stage 1 evidence](evidence/stage-1.md) |
-| Pending | Stage 2 implementation | Validation, causal features/labels and canonical hash | 13 local tests pass; [remaining DVC/data work](evidence/stage-2.md) |
+| `6661a70` | Completed local commit | Validation, causal features/labels and canonical hash | 13 tests passed at that commit; [Stage 2 evidence](evidence/stage-2.md) |
+| Pending | Stage 2 source integration | Extract and validate supplied multi-stock CSV | 16 tests pass; DVC remains pending |
 
 Proposed future sequence (not completed):
 
@@ -455,7 +456,7 @@ Each commit description should explain the concrete behavior and tests actually 
 
 ### 10. Inputs still needed and limitations
 
-Needed before execution: instructor CSV, actual roll number, individual submission repository, cloud account/budget, Slack test destination, and the individualized exercise. Later replay needs the four instructor connection settings and announced event/evidence times. Confirm whether the reported seven-day availability begins at submission or replay and what cloud access the evaluator expects; implementation can proceed with the design above meanwhile.
+Available data: `../all_stocks_5yr.csv`, reproducibly filtered to the required NVDA-only schema. Still needed: actual roll number, individual submission repository/instructor access, eligible free cloud account, Slack test destination, and the individualized exercise. Later replay needs the four instructor connection settings and announced event/evidence times. Confirm whether the reported seven-day availability begins at submission or replay and what cloud access the evaluator expects; implementation can proceed with the design above meanwhile.
 
 Predictive skill is uncertain, this is not investment advice, one VM has a single point of failure, and a four-hour build requires strict scope. Reliable evidence and safe operation matter even when forecasts are wrong. Source and decision thresholds freeze at submission; only connection configuration and autonomous data/model state may change afterward.
 
@@ -471,7 +472,24 @@ These commands work now with Python and do not require cloud access or instructo
 
 ```powershell
 python -m unittest discover -s tests -v
+python -m src.prepare_data ../all_stocks_5yr.csv
 python -m src.data data/nvda.csv
 ```
 
-The first command passed 13 tests using fabricated fixtures. The second requires the missing instructor CSV and currently fails clearly until it is supplied. See [Stage 2 evidence](evidence/stage-2.md) for requirement-by-requirement status. DVC snapshots and real-data results remain unverified; Compose/test/train deployment commands above remain planned. `.env.example` is the maintained template; upstream `env.example.txt` is retained as supplied.
+The test command now passes 16 tests using fabricated fixtures. Extraction from the supplied parent-workspace CSV yields 1,259 valid NVDA rows and 1,238 labeled feature rows; the source remains unchanged. These real-data validation results do not establish model quality. See [Stage 2 evidence](evidence/stage-2.md) for requirement-by-requirement status. DVC snapshots and real-data results remain unverified; Compose/test/train deployment commands above remain planned. `.env.example` is the maintained template; upstream `env.example.txt` is retained as supplied.
+
+## Instructor access and Slack requirements
+
+Use an individual submission repository named `nvda-<ROLL_NO>`, as required above. This local clone still points to the source repository; local commits are not uploaded submissions. Before submission, push to the chosen student-owned repository and verify its URL and final SHA.
+
+Invite the instructor as a **collaborator** using repository Settings > Collaborators > Add people, then verify the invitation is accepted. A contributor listing is a record of contributions, not an access grant. Use the instructor's actual GitHub username; do not assume the source repository owner is the intended invitee. [GitHub collaboration instructions](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/inviting-collaborators-to-a-personal-repository). No invitation has been sent.
+
+Before handoff, verify instructor access to:
+
+- Repository code, complete commit history, plan, decisions, tests, challenge and prompt logs.
+- Both actual DVC snapshot contents/cache, not only Git-tracked pointers. If remote storage is used, repository access alone does not grant storage access.
+- Real MLflow run exports, serialized models and provenance manifest with hashes.
+- GitHub Actions results, published image and any required private registry permissions.
+- Cloud API/access instructions and persistent replay evidence, including predictions, agent events and central receipts.
+
+**Slack is mandatory alert delivery**, separate from repository sharing and central prediction submission. The route is metrics -> Prometheus alert rule -> Alertmanager -> approved Slack channel. Configure the incoming webhook privately as `SLACK_WEBHOOK_URL`, trigger an actual data-quality or drift alert, and retain redacted evidence of rule firing, routing and delivery. A Slack account/channel alone is not proof. The README says the instructor arranges Slack test access before the lab, and also permits an approved destination or the student's test workspace. [Alertmanager integrations](https://prometheus.io/docs/alerting/latest/integrations/). No Slack message has been sent.

@@ -30,3 +30,13 @@ Place the original instructor CSV at `data/nvda.csv` (ignored by Git). Do not re
 6. Package permitted cache content or configure instructor-readable storage. Restore both revisions into a fresh checkout and compare actual hashes.
 
 Only after these checks can Stage 2 be marked complete. No predictive-quality claim is made by these unit tests.
+
+## Correction and supplied-data integration
+
+The prior inspection checked the cloned repository, missing the CSV one level above it. The source is `../all_stocks_5yr.csv`, not absent from the whole workspace. The source has 619,040 rows and an extra `Name` ticker column. `python -m src.prepare_data ../all_stocks_5yr.csv` filters **only NVDA**, drops `Name`, preserves received numeric text/order, validates before replacing output, and leaves the original intact.
+
+Observed real-data result: 1,259 valid NVDA rows from 2013-02-08 to 2018-02-07, yielding 1,238 labeled feature rows after the feature warm-up. Exact hashes and transformation are in `evidence/data-source.json`. The CSV itself does not declare its adjustment basis; no second price adjustment is applied, and confirmation is pending. Other stocks are not training inputs.
+
+After adding extraction tests, `python -m unittest discover -s tests -v` passes **16 tests**. Tests verify ticker filtering, preservation of the source and preservation of an existing destination on unsafe input. Real data also passes `python -m src.data data/nvda.csv`.
+
+The source file is available, so the next input is no longer a missing-CSV request. Stage 2 remains incomplete because DVC installation, two genuine snapshots/commits and cache restoration have not yet been demonstrated. Earlier pending entries in this record describe the previous checkpoint.
