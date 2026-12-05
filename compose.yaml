@@ -1,0 +1,41 @@
+services:
+  api:
+    build:
+      context: .
+      args:
+        SOURCE_COMMIT: ${SOURCE_COMMIT:-UNAVAILABLE_IN_IMAGE}
+    ports:
+      - "8000:8000"
+    environment:
+      ROLL_NO: ${ROLL_NO:-UNCONFIGURED}
+      DATA_MODE: ${DATA_MODE:-}
+      DATASET_PATH: ${DATASET_PATH:-/data/nvda.csv}
+      MARKET_API_URL: ${MARKET_API_URL:-}
+      MARKET_API_TOKEN: ${MARKET_API_TOKEN:-}
+      SESSION_ID: ${SESSION_ID:-}
+      POLL_SECONDS: ${POLL_SECONDS:-5}
+      BARS_LIMIT: ${BARS_LIMIT:-750}
+      EVIDENCE_PATH: ${EVIDENCE_PATH:-/evidence}
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+    volumes:
+      - evidence:${EVIDENCE_PATH:-/evidence}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready',timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    depends_on:
+      mlflow:
+        condition: service_started
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v3.18.0
+    command: ["mlflow", "server", "--backend-store-uri", "sqlite:////mlflow/mlflow.db", "--artifacts-destination", "/mlflow/artifacts", "--host", "0.0.0.0", "--port", "5000", "--allowed-hosts", "mlflow:5000,localhost:5000,127.0.0.1:5000"]
+    volumes:
+      - mlflow:/mlflow
+    ports:
+      - "127.0.0.1:5000:5000"
+    restart: unless-stopped
+volumes:
+  evidence:
+  mlflow:

@@ -40,8 +40,11 @@ def train(dataset, name):
         location = (runtime / "mlflow-artifacts").as_uri() if tracking_uri.startswith("sqlite:") else None
         mlflow.create_experiment("nvda-development", artifact_location=location)
     mlflow.set_experiment("nvda-development")
-    git_sha = subprocess.check_output(["git", "-c", f"safe.directory={root.as_posix()}",
-                                       "rev-parse", "HEAD"], cwd=root, text=True).strip()
+    try:
+        git_sha = subprocess.check_output(["git", "-c", f"safe.directory={root.as_posix()}",
+                                           "rev-parse", "HEAD"], cwd=root, text=True, stderr=subprocess.DEVNULL).strip()
+    except (OSError,subprocess.CalledProcessError):
+        git_sha = os.getenv("SOURCE_COMMIT","UNAVAILABLE_IN_IMAGE")
     with mlflow.start_run(run_name=name) as run:
         model_version = "nvda-" + run.info.run_id[:12]
         output = root / "artifacts/models" / model_version

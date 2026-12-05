@@ -1,0 +1,13 @@
+.git
+.venv
+.verification
+.env
+.env.*
+!.env.example
+**/__pycache__
+.dvc/cache
+.dvc/tmp
+.dvc/config.local
+evidence/runtime
+data/*.csv
+mlruns

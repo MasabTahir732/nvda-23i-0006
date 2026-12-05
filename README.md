@@ -276,7 +276,7 @@ The full development CSV has columns `date,open,high,low,close,volume`. The priv
 
 ## Student implementation plan
 
-**Status: Stages 1-2 complete; Stage 3 in progress, 5 December 2026.** The instructor specification above is preserved. See [PLAN.md](PLAN.md) for verified progress and [stage evidence](evidence/stage-1.md). No trained model or deployment exists. Commands in the implementation plan are targets unless explicitly marked verified.
+**Status: Stages 1-3 complete; Stage 4 core tested; Stage 5 drift checks complete, 5 December 2026.** The instructor specification above is preserved. See [PLAN.md](PLAN.md) for verified progress and [stage evidence](evidence/stage-1.md). Trained models and local service tests exist; Docker/cloud deployment remains unverified. Commands in the implementation plan are targets unless explicitly marked verified.
 
 ### 1. Deliverable and requirement map
 
@@ -411,7 +411,7 @@ Use the same Compose stack on the chosen VM; no resources have been provisioned.
 
 ### Stage progress
 
-There are **8 stages**, tracked with completion evidence in [PLAN.md](PLAN.md). Stages 1-2 are complete: 17 data tests pass, both DVC snapshots restore in fresh clones with matching hashes, and the full NVDA subset validates. Stage 3 training/MLflow is in progress; Stages 4-8 have not started. Each stage report states completed work, verification, remaining work and next stage.
+There are **8 stages**, tracked with completion evidence in [PLAN.md](PLAN.md). Stages 1-2 are complete: 17 data tests pass, both DVC snapshots restore in fresh clones with matching hashes, and the full NVDA subset validates. Stage 3 training/MLflow is complete; Stage 4 core is locally tested; Stage 5 drift is tested. Full monitoring, Docker/cloud verification and submission remain pending. Each stage report states completed work, verification, remaining work and next stage.
 
 ### 8. Four-hour implementation and acceptance plan
 
@@ -507,3 +507,46 @@ python -m src.verify_data_versions
 ```
 
 Use the project virtual environment's Python. The complete CSV restores without the original all-stock file or separate storage credentials. The verification command checks initial/changed revisions in separate fresh local clones with empty caches. See [Stage 2 evidence](evidence/stage-2.md), [version hashes](evidence/data-versions.json), and [recovery results](evidence/data-recovery.json). The packaged store must remain Git-tracked and byte-preserved. These are local verified commits; instructor access still requires pushing the submission repository. [DVC retrieval documentation](https://doc.dvc.org/command-reference/pull).
+
+## Working local service and current limits
+
+Install `requirements.txt` in a Python 3.14 environment. From the repository root:
+
+```powershell
+.venv/Scripts/python.exe -m src.api
+```
+
+Open `http://localhost:8000/docs`, `/health`, `/ready`, `/metrics`, `/agent/status`. Offline mode loads the packaged evaluated model and makes no instructor requests. Before the first replay event, `/prediction/latest` returns 404 as required. Local startup uses process environment variables; Compose reads the private project `.env` and forwards the documented keys.
+
+For replay, configure `ROLL_NO`, `MARKET_API_URL`, `MARKET_API_TOKEN`, `SESSION_ID` and `DATA_MODE=replay`. If a four-key instructor file omits DATA_MODE, complete credentials infer replay. The listener starts automatically. Keep one API worker; its replay agent owns the durable outboxes. Runtime logs, model changes, snapshots and receipts persist under EVIDENCE_PATH. State is scoped by session; prediction keys include session/event.
+
+Core deployment target:
+
+```text
+docker compose up --build -d
+docker compose run --rm api python -m unittest discover -s tests -v
+docker compose run --rm api python -m src.train
+```
+
+Dockerfile/Compose are written and YAML parses, but Docker is unavailable here, so the image build/Compose boot has not been verified. The current Compose includes API and MLflow only. Prometheus/Grafana/Alertmanager, Slack delivery, CI publication and cloud uptime are still required before final submission. Offline training works; replay CLI training is deliberately rejected until its visible-data command path is finished. Automatic drift training uses only the validated visible snapshot in a background worker.
+
+## Stage 3 results and Stage 4/5 evidence
+
+Actual initial/subsequent training and four model-comparison child runs were logged in MLflow. Logistic regression won chronological development-fold Brier on both snapshots. The full snapshot holdout has 248 examples: accuracy 0.552419, Brier 0.244228, baseline Brier 0.249895. The initial snapshot has 196 examples: Brier 0.245476, baseline 0.245784. These are historical results, not private replay scores or profit claims. Neither artifact was refitted on its holdout.
+
+Model bytes, evaluation reports, holdout predictions and actual MLflow run exports are Git-packaged under `artifacts/models`. [Latest model manifest](evidence/model-manifest.json), [training verification](evidence/training-verification.json), and [service test output](evidence/service-tests.json) identify the actual runs and checks. `python -m src.verify_training` checks hashes and recomputes predictions/metrics from the DVC data.
+
+Drift uses 30 recent versus 120 reference feature observations: at least two of return, volatility and log-volume require KS >0.30 and p<0.01. Performance bias requires 30 matured outcomes and excess Brier >0.05. Invalid observations are validation failures, not distribution drift. A new episode or 30 new sessions while still drifting queues retraining; identical polling does not create a new request. Challengers need at least 120 labeled feature rows, a purged 30-row gate, baseline-or-better Brier and at least 0.005 improvement over the incumbent. Passing artifacts replace the serving manifest; rejected artifacts retain the incumbent. Synthetic tests exercise actual promotion and rejection. Blocked-resume/rollback and live deadline/evidence-cutoff behavior need further verification.
+
+Agent state strings: STARTING, OFFLINE, WAITING, OPEN, CLOSED, FINISHED, ERROR. Actions use the instructor enum. Polling remains independent of the training executor.
+
+## Configure the Slack incoming webhook
+
+1. Create `#mlops-alerts` and ensure your instructor can access that channel. Workspace membership alone does not grant access to private channels.
+2. Visit https://api.slack.com/apps and create an app for your workspace (name suggestion: NVDA MLOps Alerts).
+3. In the app, open Incoming Webhooks and enable Activate Incoming Webhooks.
+4. Select Add New Webhook to Workspace, choose the alerts channel and authorize.
+5. Copy the generated webhook URL into a private root `.env` as `SLACK_WEBHOOK_URL=...`. Never put the actual URL in README, Git or screenshots. `.env` is ignored; `.env.example` is the public template.
+6. The later monitoring integration must send a real alert through Prometheus -> Alertmanager -> Slack. Creating the webhook alone does not prove alert delivery. No Slack message has been sent by this assistant.
+
+[Slack's official incoming-webhook instructions](https://docs.slack.dev/messaging/sending-messages-using-incoming-webhooks/).
