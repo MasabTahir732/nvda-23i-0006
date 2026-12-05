@@ -4,6 +4,7 @@
 .env
 .env.*
 !.env.example
+.secrets
 **/__pycache__
 .dvc/cache
 .dvc/tmp

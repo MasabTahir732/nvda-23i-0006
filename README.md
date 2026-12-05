@@ -552,3 +552,22 @@ Agent state strings: STARTING, OFFLINE, WAITING, OPEN, CLOSED, FINISHED, ERROR. 
 8. Restart the stack with `docker compose down` then `docker compose up -d` and confirm Grafana, Prometheus, Alertmanager, MLflow and API state persist. `down` without `-v` preserves named volumes. Actual delivery and restart checks have not run in this workspace because Docker and the private webhook are not available here.
 
 [Slack's official incoming-webhook instructions](https://docs.slack.dev/messaging/sending-messages-using-incoming-webhooks/).
+
+## Render Free prediction demo (one Docker web service)
+
+The student-selected free public demo uses `Dockerfile.render` through `render.yaml`. Render builds the image directly from a pushed GitHub repository; uploading a Docker image is unnecessary. This image contains only FastAPI, the pinned scientific runtime, the verified model, and the packaged historical NVDA CSV. It starts one process on Render's `PORT` and exposes `GET /health`, `GET /ready`, `GET /predict`, `POST /predict`, and `/docs`. The GET prediction is explicitly a **fixed 2018 historical example**, not a current live stock forecast. POST accepts `{"bars":[...]}` with 21–1500 ordered NVDA OHLCV rows (`date,open,high,low,close,volume`) and returns the next-session UP probability and direction. No credentials are needed for this demo.
+
+To try the API locally from PowerShell when Docker is available inside WSL:
+
+```powershell
+cd "D:\SEM 7\MLOPS Project\mlops_fall_26_open_lab"
+wsl --user root --exec docker build -f Dockerfile.render -t nvda-render:local .
+wsl --user root --exec docker run --rm -d --name nvda-render-demo -p 10000:10000 nvda-render:local
+Invoke-RestMethod http://localhost:10000/ready
+Invoke-RestMethod http://localhost:10000/predict
+wsl --user root --exec docker stop nvda-render-demo
+```
+
+For Render: push this commit to your **own** GitHub repository, connect that repository in Render, choose **New > Blueprint** so `render.yaml` creates one Free Docker web service, and wait for its build and `/ready` health check. Then open `https://YOUR-SERVICE.onrender.com/predict` and `/docs`. If creating a Web Service manually, choose Docker, root directory of this repository, `Dockerfile.render`, Free instance and health path `/ready`. The local `.env` and `.secrets` are excluded from the build and must not be uploaded. [Render's Blueprint Docker fields](https://render.com/docs/blueprint-spec) and [free hosting limits](https://render.com/docs/free) describe this setup.
+
+Render Free sleeps after 15 idle minutes, may take about a minute to wake, and has an ephemeral filesystem. This public demo cannot preserve replay receipts or continuously poll the instructor API. The full monitoring/replay assignment still needs the original persistent Compose stack on an eligible always-on host; see `STATUS.md` for the exact remaining work. A live Render URL and Docker image build are not yet verified at the time of writing.

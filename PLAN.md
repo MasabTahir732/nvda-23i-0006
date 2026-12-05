@@ -12,7 +12,7 @@ We complete and verify stages in order. At each milestone, update this tracker a
 | 4 | FastAPI and autonomous replay worker | All five endpoints; mock replay; exact retries, receipts and restart recovery | Core complete locally; live replay pending instructor configuration |
 | 5 | Drift, retraining and model lifecycle | Automatic trigger, blocked-resume, passing promotion, rejection and fallback verified | Drift complete; promotion/rejection tested; remaining edge verification pending |
 | 6 | Compose, monitoring and Slack | Persistent full stack; real metrics/dashboard; actual redacted Slack delivery | Five-service Compose, alerts and dashboard configured; YAML verified. Docker boot and Slack delivery pending |
-| 7 | CI, registry and free cloud deployment | Passing Actions, published image, working VM, restart test; seven-day availability evidence collected | Not started |
+| 7 | CI, registry and free cloud deployment | Passing Actions, published image, working deployment, restart test; seven-day availability evidence collected | Render Free prediction demo image/API prepared and local build started; full replay hosting/CI still pending |
 | 8 | Exercise, final audit and submission | challenge.md, prompts/evidence, submission.json, accessible repository and frozen pushed SHA | Not started |
 
 ## Hosting decision: zero personal spending
@@ -24,6 +24,8 @@ Fallback: **Oracle Always Free Ampere A1**, if available in the account's home r
 Alternative: an eligible **Google Cloud free trial**, using its $300/90-day credit for a sufficiently sized VM, with no paid-account upgrade. The small ongoing free e2-micro allocation is not our target for the complete monitoring/training stack. Trial credit must still be valid at replay.
 
 Render/Koyeb free web instances are unsuitable for this complete deployment: idle sleeping and unavailable persistent volumes undermine continuous polling and durable evidence. They can host a small demonstration API, but do not replace the required working stack.
+
+Current student choice for a zero-cost public **prediction demo**: Render Free, using `Dockerfile.render` and `render.yaml`. It serves a packaged model and historical example without the replay worker or monitoring containers. This narrows the hosted scope at the student's request. It does not satisfy the original continuous replay, local evidence persistence, or Slack monitoring requirements. The full Compose stack remains the separate grading implementation until an eligible always-on host is available.
 
 Sources checked 5 December 2026:
 

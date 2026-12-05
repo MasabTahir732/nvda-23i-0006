@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: nvda-23i-0006
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile.render
+    healthCheckPath: /ready
+    envVars:
+      - key: ROLL_NO
+        value: 23i-0006
