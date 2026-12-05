@@ -1,6 +1,6 @@
 # Implementation stages and progress
 
-**Total: 8 stages. Current: Stage 2 (data pipeline), in progress.** Stage 1 planning is complete and is being recorded in the initial planning commit. Hosting eligibility is an execution check for Stage 7. No real-data training or deployment exists yet.
+**Total: 8 stages. Current: Stage 2 (data pipeline), in progress.** Stage 1 planning is recorded in commit `66f4162`. Hosting eligibility is an execution check for Stage 7. No real-data training or deployment exists yet.
 
 We complete and verify stages in order. At each milestone, update this tracker and report: stage number, completed work, verification results, remaining work and next stage. A stage is complete only when its exit evidence exists. Missing external inputs do not count as completed work; independent implementation can continue while waiting.
 
@@ -52,4 +52,4 @@ Sources checked 5 December 2026:
 ## Stage reports
 
 - Stage 1: planning/configuration records complete; see `evidence/stage-1.md`. Earlier AI conversation export remains a final-audit task.
-- Stage 2: implementation beginning; real CSV and DVC verification remain pending.
+- Stage 2: validation, causal features/labels and canonical hashes implemented; 13 local tests passed. Real CSV and DVC snapshots/cache recovery remain pending. See `evidence/stage-2.md`.

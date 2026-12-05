@@ -276,7 +276,7 @@ The full development CSV has columns `date,open,high,low,close,volume`. The priv
 
 ## Student implementation plan
 
-**Status: Stage 1 planning complete; Stage 2 starting, 5 December 2026.** The instructor specification above is preserved. See [PLAN.md](PLAN.md) for verified progress and [stage evidence](evidence/stage-1.md). No trained model or deployment exists. Commands in the implementation plan are targets unless explicitly marked verified.
+**Status: Stage 1 planning complete; Stage 2 in progress, 5 December 2026.** The instructor specification above is preserved. See [PLAN.md](PLAN.md) for verified progress and [stage evidence](evidence/stage-1.md). No trained model or deployment exists. Commands in the implementation plan are targets unless explicitly marked verified.
 
 ### 1. Deliverable and requirement map
 
@@ -411,7 +411,7 @@ Use the same Compose stack on the chosen VM; no resources have been provisioned.
 
 ### Stage progress
 
-There are **8 stages**, tracked with completion evidence in [PLAN.md](PLAN.md). Stage 1 planning is complete; Stage 2 is starting with real-data verification pending. Stages 3-8 have not started. Each stage report states completed work, verification, remaining work and next stage.
+There are **8 stages**, tracked with completion evidence in [PLAN.md](PLAN.md). Stage 1 planning is complete; Stage 2 validation/features/labels/hash logic has 13 passing local tests; real CSV and DVC recovery verification remain pending. Stages 3-8 have not started. Each stage report states completed work, verification, remaining work and next stage.
 
 ### 8. Four-hour implementation and acceptance plan
 
@@ -437,7 +437,8 @@ The specification requires a plan retained in Git history and meaningful increme
 | Actual SHA | Status | Scope | Validation/evidence |
 |---|---|---|---|
 | `0bf671a` | Existing upstream commit | Instructor specification and environment example | Read during planning; no implementation present |
-| Pending | Local documentation changes, uncommitted | Student plan and rationale | Documentation consistency checks only |
+| `66f4162` | Completed local commit | Initial plan, decisions, environment template, secret exclusions and current AI request log | Whitespace checks; [Stage 1 evidence](evidence/stage-1.md) |
+| Pending | Stage 2 implementation | Validation, causal features/labels and canonical hash | 13 local tests pass; [remaining DVC/data work](evidence/stage-2.md) |
 
 Proposed future sequence (not completed):
 
@@ -463,3 +464,14 @@ Predictive skill is uncertain, this is not investment advice, one VM has a singl
 - [Docker Compose environment handling](https://docs.docker.com/compose/how-tos/environment-variables/) and [precedence](https://docs.docker.com/compose/how-tos/environment-variables/envvars-precedence/): explicitly map variables and test instructor-file replacement.
 - [MLflow self-hosting](https://mlflow.org/docs/latest/self-hosting/): use persistent metadata and artifacts with an explicitly configured backend.
 - [Azure for Students](https://azure.microsoft.com/en-us/free/students), [Oracle Always Free](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm), and [Google Cloud Free Program](https://docs.cloud.google.com/free/docs/free-cloud-features): verify eligibility and quotas before deployment.
+
+## Verified local Stage 2 commands
+
+These commands work now with Python and do not require cloud access or instructor API credentials:
+
+```powershell
+python -m unittest discover -s tests -v
+python -m src.data data/nvda.csv
+```
+
+The first command passed 13 tests using fabricated fixtures. The second requires the missing instructor CSV and currently fails clearly until it is supplied. See [Stage 2 evidence](evidence/stage-2.md) for requirement-by-requirement status. DVC snapshots and real-data results remain unverified; Compose/test/train deployment commands above remain planned. `.env.example` is the maintained template; upstream `env.example.txt` is retained as supplied.

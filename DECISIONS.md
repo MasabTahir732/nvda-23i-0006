@@ -28,3 +28,12 @@ The exact proposed feature windows, sample requirements, drift thresholds and qu
 
 Record each failure, observed cause, fix, exact verification command/result, commit and artifact reference. Include promotion/rejection rationale, rollback evidence and AI suggestions that were corrected. Do not replace actual measurements with example values.
 
+
+## Stage 2 implementation decisions
+
+- Use the Python standard library for this small daily-bar validation/feature module. No new dependency is needed to test ingestion and causality. Scikit-learn/MLflow dependencies remain Stage 3 work.
+- Reject the whole unsafe snapshot rather than dropping an invalid middle row and creating a false adjacent-session label. Raw snapshot archiving will be wired into the replay worker in Stage 4.
+- Keep the supplied numeric representation for canonical replay hashing, separately from normalized validated bars; preserve stable order for duplicate dates when hashing evidence. Hashing does not imply a malformed snapshot is safe.
+- Leave insufficient-history features empty; a later serving layer must handle this as insufficient data rather than invent observations. A zero-volume window uses ratio zero, which is finite and causal.
+- Retain label target dates so Stage 3 can purge training transitions that overlap validation. The feature-level leakage checks do not replace training-fold leakage checks.
+- No CSV is present; real DVC snapshots and model evaluation cannot be claimed. Docker is unavailable on PATH; later Compose verification requires Docker installation.
