@@ -1,6 +1,8 @@
 -r requirements-data.txt
 # Official MLflow tracking/database distribution; the full server is Stage 6.
-mlflow-skinny[db]==3.18.0
+mlflow-skinny==3.18.0
+sqlalchemy==2.1.10
+alembic==1.20.1
 scikit-learn==1.8.0
 numpy==2.4.2
 scipy==1.17.1
