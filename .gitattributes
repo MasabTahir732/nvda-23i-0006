@@ -5,3 +5,4 @@
 *.dvc text eol=lf
 # DVC objects are content-addressed: Git must never change their bytes.
 artifacts/dvc-store/** -text
+artifacts/models/**/*.joblib -text
