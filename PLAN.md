@@ -35,9 +35,9 @@ Sources checked 5 December 2026:
 
 ## Inputs and dependencies
 
-- Stage 1: select an available free account route; actual roll number and eventual individual repository are needed for final identity configuration.
+- Stage 1: roll number `23i-0006` is configured locally. Select an available free account route and create the individual repository for final submission.
 - Stage 2/3 data: supplied `../all_stocks_5yr.csv` contains 619,040 multi-stock rows. NVDA extraction produces 1,259 valid rows, 2013-02-08 through 2018-02-07. Original file is preserved. Confirm adjustment basis with instructor; do not re-adjust prices. DVC recovery is verified; model training is Stage 3 work.
-- Stage 6: approved Slack webhook supplied privately.
+- Stage 6: a private Slack webhook file is present under ignored `.secrets/`; actual delivery awaits Docker and an isolated test alert.
 - Stage 7: user-accessible eligible cloud account; no password/token should be pasted into committed files.
 - Stage 8: instructor's individualized exercise and submission instructions.
 - Later replay: instructor URL, token, session and announced times. Development uses a local mock until then.

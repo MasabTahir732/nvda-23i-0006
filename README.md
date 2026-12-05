@@ -458,7 +458,7 @@ Each commit description should explain the concrete behavior and tests actually 
 
 ### 10. Inputs still needed and limitations
 
-Available data: `../all_stocks_5yr.csv`, reproducibly filtered to the required NVDA-only schema. Still needed: actual roll number, individual submission repository/instructor access, eligible free cloud account, Slack test destination, and the individualized exercise. Later replay needs the four instructor connection settings and announced event/evidence times. Confirm whether the reported seven-day availability begins at submission or replay and what cloud access the evaluator expects; implementation can proceed with the design above meanwhile.
+Available data: `../all_stocks_5yr.csv`, reproducibly filtered to the required NVDA-only schema. Roll number `23i-0006` is configured; a private Slack webhook file is present but delivery is unverified. Still needed: individual submission repository/instructor access, eligible free cloud account, and the individualized exercise. Later replay needs the four instructor connection settings and announced event/evidence times. Confirm whether the reported seven-day availability begins at submission or replay and what cloud access the evaluator expects; implementation can proceed with the design above meanwhile.
 
 Predictive skill is uncertain, this is not investment advice, one VM has a single point of failure, and a four-hour build requires strict scope. Reliable evidence and safe operation matter even when forecasts are wrong. Source and decision thresholds freeze at submission; only connection configuration and autonomous data/model state may change afterward.
 
