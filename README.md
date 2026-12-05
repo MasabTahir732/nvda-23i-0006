@@ -129,7 +129,7 @@ ghcr.io/masabtahir732/nvda-23i-0006:sha-<full-commit-SHA>
 ghcr.io/masabtahir732/nvda-23i-0006:latest
 ```
 
-On Render, create a Docker Web Service from this repository using Dockerfile `Dockerfile`, the Free instance and health path `/ready`. The same configuration is provided in `render.yaml`. Render supplies `PORT`, which the backend honors. Configure instructor credentials privately in Render Environment and switch `DATA_MODE` to `replay` when the session begins.
+[Deploy this repository to Render](https://render.com/deploy?repo=https%3A%2F%2Fgithub.com%2FMasabTahir732%2Fnvda-23i-0006), or create a Docker Web Service from this repository using Dockerfile `Dockerfile`, the Free instance and health path `/ready`. The same configuration is provided in `render.yaml`. Render supplies `PORT`, which the backend honors. Configure instructor credentials privately in Render Environment and switch `DATA_MODE` to `replay` when the session begins.
 
 ## Monitoring and evidence
 

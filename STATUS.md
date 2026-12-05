@@ -11,7 +11,7 @@ Last updated: 2026-12-05 (Asia/Karachi). This is the running checklist; update i
 - Prometheus/Grafana/Alertmanager/MLflow containers started. The private webhook's group access was corrected; Alertmanager recorded one Slack notification and zero failures afterward (`evidence/slack-delivery-after-fix.json`).
 - GitHub authentication verified as `MasabTahir732`; `SLACK_WEBHOOK_URL` stored as an encrypted repository Actions secret. The populated local `.env.example` edit is excluded from publication; the tracked public template remains the existing blank template.
 - README now documents implemented behavior, a planning table, evaluation setup and deployment commands. `submission.json` is present. `challenge.md` awaits the actual individualized instructor prompt.
-- GitHub CI/image publication and the public Render URL are the next external verification steps; no completed public deployment or week of availability is claimed here.
+- Source pushed to GitHub. The GitHub Slack workflow `47500080697` succeeded; evidence is exported under `evidence/github-slack`. The first backend CI run built/tested successfully but GHCR denied its final manifest; single-platform publication is being verified. Public Render deployment and the actual week of availability remain unverified.
 
 ## Current delivery stages (WSL checkpoint, 5 December 2026)
 

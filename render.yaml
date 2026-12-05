@@ -1,10 +1,24 @@
+# Full backend: prediction API plus automatic instructor replay and adaptation.
+# Free hosting sleeps and has ephemeral storage; see README before graded replay.
 services:
   - type: web
     name: nvda-23i-0006
     runtime: docker
     plan: free
-    dockerfilePath: ./Dockerfile.render
+    dockerfilePath: ./Dockerfile
     healthCheckPath: /ready
     envVars:
       - key: ROLL_NO
         value: 23i-0006
+      - key: DATA_MODE
+        value: offline
+      - key: EVIDENCE_PATH
+        value: /evidence
+      - key: DATASET_PATH
+        value: /data/nvda.csv
+      - key: POLL_SECONDS
+        value: "5"
+      - key: BARS_LIMIT
+        value: "750"
+# At replay time set DATA_MODE=replay and privately add MARKET_API_URL,
+# MARKET_API_TOKEN and SESSION_ID in Render Environment, then redeploy.
