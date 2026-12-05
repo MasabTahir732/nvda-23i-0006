@@ -1,0 +1,14 @@
+[
+  {
+    "model_version": "nvda-7229fea7841b",
+    "manifest_path": "artifacts/models/nvda-7229fea7841b/manifest.json",
+    "data_sha256": "7d6111d0d9ec78b6b310038e1a65dd78ac76769dde5d3c96e46cdef531e17d48",
+    "mlflow_run_id": "7229fea7841b47c78cca2dee306c4ba4"
+  },
+  {
+    "model_version": "nvda-dddc1503d71e",
+    "manifest_path": "artifacts/models/nvda-dddc1503d71e/manifest.json",
+    "data_sha256": "97f3e034be0f5deca56d32e47f10ab51bd24e6a5f8153ba2d6e28835e5484f24",
+    "mlflow_run_id": "dddc1503d71e4ae2a6bcc1ed5789f47c"
+  }
+]

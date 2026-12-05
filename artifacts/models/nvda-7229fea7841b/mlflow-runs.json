@@ -1,0 +1,173 @@
+[
+  {
+    "info": {
+      "artifact_uri": "file:///D:/SEM%207/MLOPS%20Project/mlops_fall_26_open_lab/evidence/runtime/mlflow-artifacts/7229fea7841b47c78cca2dee306c4ba4/artifacts",
+      "end_time": 1796452456016,
+      "experiment_id": "1",
+      "lifecycle_stage": "active",
+      "run_id": "7229fea7841b47c78cca2dee306c4ba4",
+      "run_name": "subsequent-dvc-snapshot",
+      "start_time": 1796452448298,
+      "status": "FINISHED",
+      "user_id": "DELL"
+    },
+    "data": {
+      "metrics": {
+        "holdout_brier": 0.24422821916112503,
+        "holdout_accuracy": 0.5524193548387096,
+        "holdout_balanced_accuracy": 0.5083515609465102,
+        "holdout_coverage": 1.0,
+        "holdout_samples": 248.0,
+        "holdout_baseline_brier": 0.24989471326164878
+      },
+      "params": {
+        "dataset_sha256": "7d6111d0d9ec78b6b310038e1a65dd78ac76769dde5d3c96e46cdef531e17d48",
+        "dvc_md5": "42b763422347afac23e5491c4f9b03a7",
+        "data_git_revision": "2a8a3fc49642e1cc6e8829dfe90ae15d9582a3b8",
+        "git_revision": "794c661bc42a6f5a55ad7eb8fb7b5c75d8357ba1",
+        "feature_names": "return_1,return_2,return_5,mean_5,mean_20,volatility_5,volatility_20,range,intraday_return,volume_ratio_20",
+        "holdout_fraction": "0.2",
+        "cv_splits": "3",
+        "gap": "1",
+        "random_state": "42",
+        "sklearn_version": "1.8.0",
+        "selected_family": "logistic",
+        "model_version": "nvda-7229fea7841b",
+        "trained_through": "2017-02-10"
+      },
+      "tags": {
+        "mlflow.user": "DELL",
+        "mlflow.source.name": "D:\\SEM 7\\MLOPS Project\\mlops_fall_26_open_lab\\src\\train.py",
+        "mlflow.source.type": "LOCAL",
+        "mlflow.runName": "subsequent-dvc-snapshot"
+      }
+    },
+    "inputs": {
+      "model_inputs": [],
+      "dataset_inputs": []
+    },
+    "outputs": {
+      "model_outputs": []
+    }
+  },
+  {
+    "info": {
+      "artifact_uri": "file:///D:/SEM%207/MLOPS%20Project/mlops_fall_26_open_lab/evidence/runtime/mlflow-artifacts/7478d5c62f064527a6fce9ca4bd1ca7c/artifacts",
+      "end_time": 1796452453225,
+      "experiment_id": "1",
+      "lifecycle_stage": "active",
+      "run_id": "7478d5c62f064527a6fce9ca4bd1ca7c",
+      "run_name": "logistic",
+      "start_time": 1796452452491,
+      "status": "FINISHED",
+      "user_id": "DELL"
+    },
+    "data": {
+      "metrics": {
+        "cv_brier": 0.25762357066303776,
+        "cv_baseline_brier": 0.2517262708052182
+      },
+      "params": {
+        "family": "logistic",
+        "dataset_sha256": "7d6111d0d9ec78b6b310038e1a65dd78ac76769dde5d3c96e46cdef531e17d48",
+        "dvc_md5": "42b763422347afac23e5491c4f9b03a7",
+        "memory": "None",
+        "steps": "[('standardscaler', StandardScaler()), ('logisticregression', LogisticRegression(max_iter=1000, random_state=42))]",
+        "transform_input": "None",
+        "verbose": "False",
+        "standardscaler": "StandardScaler()",
+        "logisticregression": "LogisticRegression(max_iter=1000, random_state=42)",
+        "standardscaler__copy": "True",
+        "standardscaler__with_mean": "True",
+        "standardscaler__with_std": "True",
+        "logisticregression__C": "1.0",
+        "logisticregression__class_weight": "None",
+        "logisticregression__dual": "False",
+        "logisticregression__fit_intercept": "True",
+        "logisticregression__intercept_scaling": "1",
+        "logisticregression__l1_ratio": "0.0",
+        "logisticregression__max_iter": "1000",
+        "logisticregression__n_jobs": "None",
+        "logisticregression__penalty": "deprecated",
+        "logisticregression__random_state": "42",
+        "logisticregression__solver": "lbfgs",
+        "logisticregression__tol": "0.0001",
+        "logisticregression__verbose": "0",
+        "logisticregression__warm_start": "False"
+      },
+      "tags": {
+        "mlflow.user": "DELL",
+        "mlflow.source.name": "D:\\SEM 7\\MLOPS Project\\mlops_fall_26_open_lab\\src\\train.py",
+        "mlflow.source.type": "LOCAL",
+        "mlflow.parentRunId": "7229fea7841b47c78cca2dee306c4ba4",
+        "mlflow.runName": "logistic"
+      }
+    },
+    "inputs": {
+      "model_inputs": [],
+      "dataset_inputs": []
+    },
+    "outputs": {
+      "model_outputs": []
+    }
+  },
+  {
+    "info": {
+      "artifact_uri": "file:///D:/SEM%207/MLOPS%20Project/mlops_fall_26_open_lab/evidence/runtime/mlflow-artifacts/c825c200a4a544a09ebcca205fe1791e/artifacts",
+      "end_time": 1796452453958,
+      "experiment_id": "1",
+      "lifecycle_stage": "active",
+      "run_id": "c825c200a4a544a09ebcca205fe1791e",
+      "run_name": "hist_gradient_boosting",
+      "start_time": 1796452453396,
+      "status": "FINISHED",
+      "user_id": "DELL"
+    },
+    "data": {
+      "metrics": {
+        "cv_brier": 0.297659120406349,
+        "cv_baseline_brier": 0.2517262708052182
+      },
+      "params": {
+        "family": "hist_gradient_boosting",
+        "dataset_sha256": "7d6111d0d9ec78b6b310038e1a65dd78ac76769dde5d3c96e46cdef531e17d48",
+        "dvc_md5": "42b763422347afac23e5491c4f9b03a7",
+        "categorical_features": "from_dtype",
+        "class_weight": "None",
+        "early_stopping": "False",
+        "interaction_cst": "None",
+        "l2_regularization": "1.0",
+        "learning_rate": "0.1",
+        "loss": "log_loss",
+        "max_bins": "255",
+        "max_depth": "None",
+        "max_features": "1.0",
+        "max_iter": "100",
+        "max_leaf_nodes": "7",
+        "min_samples_leaf": "20",
+        "monotonic_cst": "None",
+        "n_iter_no_change": "10",
+        "random_state": "42",
+        "scoring": "loss",
+        "tol": "1e-07",
+        "validation_fraction": "0.1",
+        "verbose": "0",
+        "warm_start": "False"
+      },
+      "tags": {
+        "mlflow.user": "DELL",
+        "mlflow.source.name": "D:\\SEM 7\\MLOPS Project\\mlops_fall_26_open_lab\\src\\train.py",
+        "mlflow.source.type": "LOCAL",
+        "mlflow.parentRunId": "7229fea7841b47c78cca2dee306c4ba4",
+        "mlflow.runName": "hist_gradient_boosting"
+      }
+    },
+    "inputs": {
+      "model_inputs": [],
+      "dataset_inputs": []
+    },
+    "outputs": {
+      "model_outputs": []
+    }
+  }
+]

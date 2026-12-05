@@ -1,0 +1,185 @@
+{
+  "selection_metric": "mean chronological development-fold Brier (lower is better)",
+  "selected_family": "logistic",
+  "candidates": {
+    "logistic": {
+      "folds": [
+        {
+          "train_samples": 197,
+          "trained_through": "2013-12-18",
+          "validation_start": "2013-12-19",
+          "validation_end": "2014-09-29",
+          "model": {
+            "brier": 0.2573609045064096,
+            "accuracy": 0.48717948717948717,
+            "balanced_accuracy": 0.4872836639932461,
+            "coverage": 1.0,
+            "samples": 195
+          },
+          "baseline": {
+            "brier": 0.25354415954415954,
+            "accuracy": 0.4666666666666667,
+            "balanced_accuracy": 0.4504537779653862,
+            "coverage": 1.0,
+            "samples": 195
+          }
+        },
+        {
+          "train_samples": 392,
+          "trained_through": "2014-09-29",
+          "validation_start": "2014-09-30",
+          "validation_end": "2015-07-09",
+          "model": {
+            "brier": 0.2699458256907676,
+            "accuracy": 0.4717948717948718,
+            "balanced_accuracy": 0.47080791079318324,
+            "coverage": 1.0,
+            "samples": 195
+          },
+          "baseline": {
+            "brier": 0.25353703703703706,
+            "accuracy": 0.4307692307692308,
+            "balanced_accuracy": 0.43093835472333264,
+            "coverage": 1.0,
+            "samples": 195
+          }
+        },
+        {
+          "train_samples": 587,
+          "trained_through": "2015-07-09",
+          "validation_start": "2015-07-10",
+          "validation_end": "2016-04-18",
+          "model": {
+            "brier": 0.25579138761949194,
+            "accuracy": 0.49230769230769234,
+            "balanced_accuracy": 0.46858331555365906,
+            "coverage": 1.0,
+            "samples": 195
+          },
+          "baseline": {
+            "brier": 0.25335470085470085,
+            "accuracy": 0.517948717948718,
+            "balanced_accuracy": 0.49887988052058885,
+            "coverage": 1.0,
+            "samples": 195
+          }
+        }
+      ],
+      "cv_brier": 0.2610327059388897,
+      "cv_baseline_brier": 0.25347863247863245,
+      "mlflow_run_id": "7b5bdaf6d57a4a7eb7f7327354bd32ec"
+    },
+    "hist_gradient_boosting": {
+      "folds": [
+        {
+          "train_samples": 197,
+          "trained_through": "2013-12-18",
+          "validation_start": "2013-12-19",
+          "validation_end": "2014-09-29",
+          "model": {
+            "brier": 0.30506373491020816,
+            "accuracy": 0.5230769230769231,
+            "balanced_accuracy": 0.5189425918108906,
+            "coverage": 1.0,
+            "samples": 195
+          },
+          "baseline": {
+            "brier": 0.25354415954415954,
+            "accuracy": 0.4666666666666667,
+            "balanced_accuracy": 0.4504537779653862,
+            "coverage": 1.0,
+            "samples": 195
+          }
+        },
+        {
+          "train_samples": 392,
+          "trained_through": "2014-09-29",
+          "validation_start": "2014-09-30",
+          "validation_end": "2015-07-09",
+          "model": {
+            "brier": 0.31477041727206556,
+            "accuracy": 0.46153846153846156,
+            "balanced_accuracy": 0.46086682095518616,
+            "coverage": 1.0,
+            "samples": 195
+          },
+          "baseline": {
+            "brier": 0.25353703703703706,
+            "accuracy": 0.4307692307692308,
+            "balanced_accuracy": 0.43093835472333264,
+            "coverage": 1.0,
+            "samples": 195
+          }
+        },
+        {
+          "train_samples": 587,
+          "trained_through": "2015-07-09",
+          "validation_start": "2015-07-10",
+          "validation_end": "2016-04-18",
+          "model": {
+            "brier": 0.2573944561505023,
+            "accuracy": 0.5897435897435898,
+            "balanced_accuracy": 0.5876360145082142,
+            "coverage": 1.0,
+            "samples": 195
+          },
+          "baseline": {
+            "brier": 0.25335470085470085,
+            "accuracy": 0.517948717948718,
+            "balanced_accuracy": 0.49887988052058885,
+            "coverage": 1.0,
+            "samples": 195
+          }
+        }
+      ],
+      "cv_brier": 0.29240953611092535,
+      "cv_baseline_brier": 0.25347863247863245,
+      "mlflow_run_id": "c3706bf8708c47faa6a1a7513516161b"
+    }
+  },
+  "trained_through": "2016-04-18",
+  "fit_samples": 782,
+  "test_start": "2016-04-19",
+  "test_end": "2017-01-26",
+  "holdout": {
+    "brier": 0.24547606418964552,
+    "accuracy": 0.5051020408163265,
+    "balanced_accuracy": 0.4847452125933139,
+    "coverage": 1.0,
+    "samples": 196
+  },
+  "holdout_baseline": {
+    "brier": 0.24578373015873017,
+    "accuracy": 0.5663265306122449,
+    "balanced_accuracy": 0.49285946121389157,
+    "coverage": 1.0,
+    "samples": 196
+  },
+  "refitted_on_holdout": false,
+  "limitation": "Historical evaluation is not private replay performance; no profitability guarantee.",
+  "model_parameters": {
+    "memory": "None",
+    "steps": "[('standardscaler', StandardScaler()), ('logisticregression', LogisticRegression(max_iter=1000, random_state=42))]",
+    "transform_input": "None",
+    "verbose": "False",
+    "standardscaler": "StandardScaler()",
+    "logisticregression": "LogisticRegression(max_iter=1000, random_state=42)",
+    "standardscaler__copy": "True",
+    "standardscaler__with_mean": "True",
+    "standardscaler__with_std": "True",
+    "logisticregression__C": "1.0",
+    "logisticregression__class_weight": "None",
+    "logisticregression__dual": "False",
+    "logisticregression__fit_intercept": "True",
+    "logisticregression__intercept_scaling": "1",
+    "logisticregression__l1_ratio": "0.0",
+    "logisticregression__max_iter": "1000",
+    "logisticregression__n_jobs": "None",
+    "logisticregression__penalty": "deprecated",
+    "logisticregression__random_state": "42",
+    "logisticregression__solver": "lbfgs",
+    "logisticregression__tol": "0.0001",
+    "logisticregression__verbose": "0",
+    "logisticregression__warm_start": "False"
+  }
+}

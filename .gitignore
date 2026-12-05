@@ -7,7 +7,7 @@ __pycache__/
 .pytest_cache/
 /data/*.csv
 /data/*.tmp
-models/
+/models/
 mlruns/
 mlflow.db
 evidence/runtime/

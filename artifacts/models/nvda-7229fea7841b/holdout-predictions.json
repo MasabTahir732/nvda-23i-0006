@@ -1,0 +1,1738 @@
+[
+  {
+    "as_of": "2017-02-13",
+    "target_date": "2017-02-14",
+    "label": 1,
+    "probability_up": 0.5332108286471953,
+    "baseline_probability_up": 0.5833333333333334
+  },
+  {
+    "as_of": "2017-02-14",
+    "target_date": "2017-02-15",
+    "label": 1,
+    "probability_up": 0.48126993673561297,
+    "baseline_probability_up": 0.5833333333333334
+  },
+  {
+    "as_of": "2017-02-15",
+    "target_date": "2017-02-16",
+    "label": 0,
+    "probability_up": 0.523349848284911,
+    "baseline_probability_up": 0.5833333333333334
+  },
+  {
+    "as_of": "2017-02-16",
+    "target_date": "2017-02-17",
+    "label": 0,
+    "probability_up": 0.5563235906133744,
+    "baseline_probability_up": 0.5666666666666667
+  },
+  {
+    "as_of": "2017-02-17",
+    "target_date": "2017-02-21",
+    "label": 1,
+    "probability_up": 0.5191788143399914,
+    "baseline_probability_up": 0.5666666666666667
+  },
+  {
+    "as_of": "2017-02-21",
+    "target_date": "2017-02-22",
+    "label": 0,
+    "probability_up": 0.5574876337055288,
+    "baseline_probability_up": 0.5666666666666667
+  },
+  {
+    "as_of": "2017-02-22",
+    "target_date": "2017-02-23",
+    "label": 0,
+    "probability_up": 0.5703175703931153,
+    "baseline_probability_up": 0.55
+  },
+  {
+    "as_of": "2017-02-23",
+    "target_date": "2017-02-24",
+    "label": 1,
+    "probability_up": 0.5887325101748844,
+    "baseline_probability_up": 0.5333333333333333
+  },
+  {
+    "as_of": "2017-02-24",
+    "target_date": "2017-02-27",
+    "label": 1,
+    "probability_up": 0.5775913907209341,
+    "baseline_probability_up": 0.55
+  },
+  {
+    "as_of": "2017-02-27",
+    "target_date": "2017-02-28",
+    "label": 0,
+    "probability_up": 0.653900604834195,
+    "baseline_probability_up": 0.5666666666666667
+  },
+  {
+    "as_of": "2017-02-28",
+    "target_date": "2017-03-01",
+    "label": 1,
+    "probability_up": 0.6793584856270481,
+    "baseline_probability_up": 0.5666666666666667
+  },
+  {
+    "as_of": "2017-03-01",
+    "target_date": "2017-03-02",
+    "label": 0,
+    "probability_up": 0.6575650549230174,
+    "baseline_probability_up": 0.5833333333333334
+  },
+  {
+    "as_of": "2017-03-02",
+    "target_date": "2017-03-03",
+    "label": 0,
+    "probability_up": 0.6680326750887847,
+    "baseline_probability_up": 0.5666666666666667
+  },
+  {
+    "as_of": "2017-03-03",
+    "target_date": "2017-03-06",
+    "label": 0,
+    "probability_up": 0.6152341458452728,
+    "baseline_probability_up": 0.55
+  },
+  {
+    "as_of": "2017-03-06",
+    "target_date": "2017-03-07",
+    "label": 1,
+    "probability_up": 0.602816998868599,
+    "baseline_probability_up": 0.5333333333333333
+  },
+  {
+    "as_of": "2017-03-07",
+    "target_date": "2017-03-08",
+    "label": 0,
+    "probability_up": 0.6373189429025543,
+    "baseline_probability_up": 0.5333333333333333
+  },
+  {
+    "as_of": "2017-03-08",
+    "target_date": "2017-03-09",
+    "label": 0,
+    "probability_up": 0.6783492932303554,
+    "baseline_probability_up": 0.5333333333333333
+  },
+  {
+    "as_of": "2017-03-09",
+    "target_date": "2017-03-10",
+    "label": 1,
+    "probability_up": 0.6283252325302103,
+    "baseline_probability_up": 0.5333333333333333
+  },
+  {
+    "as_of": "2017-03-10",
+    "target_date": "2017-03-13",
+    "label": 1,
+    "probability_up": 0.6376677673420321,
+    "baseline_probability_up": 0.55
+  },
+  {
+    "as_of": "2017-03-13",
+    "target_date": "2017-03-14",
+    "label": 0,
+    "probability_up": 0.6237113799135332,
+    "baseline_probability_up": 0.55
+  },
+  {
+    "as_of": "2017-03-14",
+    "target_date": "2017-03-15",
+    "label": 1,
+    "probability_up": 0.6213928291975468,
+    "baseline_probability_up": 0.5333333333333333
+  },
+  {
+    "as_of": "2017-03-15",
+    "target_date": "2017-03-16",
+    "label": 1,
+    "probability_up": 0.6075481182037201,
+    "baseline_probability_up": 0.5333333333333333
+  },
+  {
+    "as_of": "2017-03-16",
+    "target_date": "2017-03-17",
+    "label": 1,
+    "probability_up": 0.5939594381858864,
+    "baseline_probability_up": 0.5333333333333333
+  },
+  {
+    "as_of": "2017-03-17",
+    "target_date": "2017-03-20",
+    "label": 1,
+    "probability_up": 0.5685660858680084,
+    "baseline_probability_up": 0.5333333333333333
+  },
+  {
+    "as_of": "2017-03-20",
+    "target_date": "2017-03-21",
+    "label": 0,
+    "probability_up": 0.6030428003629938,
+    "baseline_probability_up": 0.5333333333333333
+  },
+  {
+    "as_of": "2017-03-21",
+    "target_date": "2017-03-22",
+    "label": 1,
+    "probability_up": 0.6407857398443879,
+    "baseline_probability_up": 0.5166666666666667
+  },
+  {
+    "as_of": "2017-03-22",
+    "target_date": "2017-03-23",
+    "label": 0,
+    "probability_up": 0.594871435917129,
+    "baseline_probability_up": 0.5166666666666667
+  },
+  {
+    "as_of": "2017-03-23",
+    "target_date": "2017-03-24",
+    "label": 1,
+    "probability_up": 0.5521950065953956,
+    "baseline_probability_up": 0.5
+  },
+  {
+    "as_of": "2017-03-24",
+    "target_date": "2017-03-27",
+    "label": 1,
+    "probability_up": 0.581341800209896,
+    "baseline_probability_up": 0.5
+  },
+  {
+    "as_of": "2017-03-27",
+    "target_date": "2017-03-28",
+    "label": 0,
+    "probability_up": 0.5538621651256013,
+    "baseline_probability_up": 0.5166666666666667
+  },
+  {
+    "as_of": "2017-03-28",
+    "target_date": "2017-03-29",
+    "label": 0,
+    "probability_up": 0.5230027132125998,
+    "baseline_probability_up": 0.5
+  },
+  {
+    "as_of": "2017-03-29",
+    "target_date": "2017-03-30",
+    "label": 1,
+    "probability_up": 0.5117948459181499,
+    "baseline_probability_up": 0.5
+  },
+  {
+    "as_of": "2017-03-30",
+    "target_date": "2017-03-31",
+    "label": 0,
+    "probability_up": 0.5006558881539536,
+    "baseline_probability_up": 0.5166666666666667
+  },
+  {
+    "as_of": "2017-03-31",
+    "target_date": "2017-04-03",
+    "label": 0,
+    "probability_up": 0.49180678042866127,
+    "baseline_probability_up": 0.5
+  },
+  {
+    "as_of": "2017-04-03",
+    "target_date": "2017-04-04",
+    "label": 0,
+    "probability_up": 0.49282906694570183,
+    "baseline_probability_up": 0.5
+  },
+  {
+    "as_of": "2017-04-04",
+    "target_date": "2017-04-05",
+    "label": 0,
+    "probability_up": 0.4834740152715309,
+    "baseline_probability_up": 0.48333333333333334
+  },
+  {
+    "as_of": "2017-04-05",
+    "target_date": "2017-04-06",
+    "label": 1,
+    "probability_up": 0.5124506562908531,
+    "baseline_probability_up": 0.4666666666666667
+  },
+  {
+    "as_of": "2017-04-06",
+    "target_date": "2017-04-07",
+    "label": 0,
+    "probability_up": 0.5493945908290635,
+    "baseline_probability_up": 0.48333333333333334
+  },
+  {
+    "as_of": "2017-04-07",
+    "target_date": "2017-04-10",
+    "label": 0,
+    "probability_up": 0.5638207319191146,
+    "baseline_probability_up": 0.48333333333333334
+  },
+  {
+    "as_of": "2017-04-10",
+    "target_date": "2017-04-11",
+    "label": 1,
+    "probability_up": 0.5746118364272643,
+    "baseline_probability_up": 0.48333333333333334
+  },
+  {
+    "as_of": "2017-04-11",
+    "target_date": "2017-04-12",
+    "label": 0,
+    "probability_up": 0.5311116556189663,
+    "baseline_probability_up": 0.5
+  },
+  {
+    "as_of": "2017-04-12",
+    "target_date": "2017-04-13",
+    "label": 0,
+    "probability_up": 0.5687373515373297,
+    "baseline_probability_up": 0.5
+  },
+  {
+    "as_of": "2017-04-13",
+    "target_date": "2017-04-17",
+    "label": 1,
+    "probability_up": 0.552759746063371,
+    "baseline_probability_up": 0.48333333333333334
+  },
+  {
+    "as_of": "2017-04-17",
+    "target_date": "2017-04-18",
+    "label": 1,
+    "probability_up": 0.6083636482591905,
+    "baseline_probability_up": 0.48333333333333334
+  },
+  {
+    "as_of": "2017-04-18",
+    "target_date": "2017-04-19",
+    "label": 1,
+    "probability_up": 0.6218828136174237,
+    "baseline_probability_up": 0.5
+  },
+  {
+    "as_of": "2017-04-19",
+    "target_date": "2017-04-20",
+    "label": 1,
+    "probability_up": 0.5982548263597293,
+    "baseline_probability_up": 0.5
+  },
+  {
+    "as_of": "2017-04-20",
+    "target_date": "2017-04-21",
+    "label": 1,
+    "probability_up": 0.6090436798177452,
+    "baseline_probability_up": 0.5
+  },
+  {
+    "as_of": "2017-04-21",
+    "target_date": "2017-04-24",
+    "label": 1,
+    "probability_up": 0.5931434220832609,
+    "baseline_probability_up": 0.5
+  },
+  {
+    "as_of": "2017-04-24",
+    "target_date": "2017-04-25",
+    "label": 1,
+    "probability_up": 0.5800798100494486,
+    "baseline_probability_up": 0.5
+  },
+  {
+    "as_of": "2017-04-25",
+    "target_date": "2017-04-26",
+    "label": 0,
+    "probability_up": 0.5946869742572796,
+    "baseline_probability_up": 0.5
+  },
+  {
+    "as_of": "2017-04-26",
+    "target_date": "2017-04-27",
+    "label": 1,
+    "probability_up": 0.5885289383006639,
+    "baseline_probability_up": 0.5
+  },
+  {
+    "as_of": "2017-04-27",
+    "target_date": "2017-04-28",
+    "label": 0,
+    "probability_up": 0.5776113872724781,
+    "baseline_probability_up": 0.5166666666666667
+  },
+  {
+    "as_of": "2017-04-28",
+    "target_date": "2017-05-01",
+    "label": 1,
+    "probability_up": 0.5817998950146513,
+    "baseline_probability_up": 0.5
+  },
+  {
+    "as_of": "2017-05-01",
+    "target_date": "2017-05-02",
+    "label": 0,
+    "probability_up": 0.5832839142340988,
+    "baseline_probability_up": 0.5
+  },
+  {
+    "as_of": "2017-05-02",
+    "target_date": "2017-05-03",
+    "label": 1,
+    "probability_up": 0.578859271621619,
+    "baseline_probability_up": 0.5
+  },
+  {
+    "as_of": "2017-05-03",
+    "target_date": "2017-05-04",
+    "label": 0,
+    "probability_up": 0.5219885246894828,
+    "baseline_probability_up": 0.5
+  },
+  {
+    "as_of": "2017-05-04",
+    "target_date": "2017-05-05",
+    "label": 1,
+    "probability_up": 0.5397635365303979,
+    "baseline_probability_up": 0.48333333333333334
+  },
+  {
+    "as_of": "2017-05-05",
+    "target_date": "2017-05-08",
+    "label": 0,
+    "probability_up": 0.52590003383563,
+    "baseline_probability_up": 0.5
+  },
+  {
+    "as_of": "2017-05-08",
+    "target_date": "2017-05-09",
+    "label": 1,
+    "probability_up": 0.5279055039946496,
+    "baseline_probability_up": 0.5
+  },
+  {
+    "as_of": "2017-05-09",
+    "target_date": "2017-05-10",
+    "label": 1,
+    "probability_up": 0.4520522744903959,
+    "baseline_probability_up": 0.5166666666666667
+  },
+  {
+    "as_of": "2017-05-10",
+    "target_date": "2017-05-11",
+    "label": 1,
+    "probability_up": 0.6853975638959752,
+    "baseline_probability_up": 0.5333333333333333
+  },
+  {
+    "as_of": "2017-05-11",
+    "target_date": "2017-05-12",
+    "label": 1,
+    "probability_up": 0.6919221202626206,
+    "baseline_probability_up": 0.5333333333333333
+  },
+  {
+    "as_of": "2017-05-12",
+    "target_date": "2017-05-15",
+    "label": 1,
+    "probability_up": 0.6391979408439662,
+    "baseline_probability_up": 0.5333333333333333
+  },
+  {
+    "as_of": "2017-05-15",
+    "target_date": "2017-05-16",
+    "label": 1,
+    "probability_up": 0.6733660921304289,
+    "baseline_probability_up": 0.55
+  },
+  {
+    "as_of": "2017-05-16",
+    "target_date": "2017-05-17",
+    "label": 0,
+    "probability_up": 0.691100954350107,
+    "baseline_probability_up": 0.5666666666666667
+  },
+  {
+    "as_of": "2017-05-17",
+    "target_date": "2017-05-18",
+    "label": 1,
+    "probability_up": 0.5679853769662143,
+    "baseline_probability_up": 0.55
+  },
+  {
+    "as_of": "2017-05-18",
+    "target_date": "2017-05-19",
+    "label": 1,
+    "probability_up": 0.5352957256954856,
+    "baseline_probability_up": 0.5666666666666667
+  },
+  {
+    "as_of": "2017-05-19",
+    "target_date": "2017-05-22",
+    "label": 1,
+    "probability_up": 0.5738671091488134,
+    "baseline_probability_up": 0.5833333333333334
+  },
+  {
+    "as_of": "2017-05-22",
+    "target_date": "2017-05-23",
+    "label": 0,
+    "probability_up": 0.5220776698813004,
+    "baseline_probability_up": 0.5833333333333334
+  },
+  {
+    "as_of": "2017-05-23",
+    "target_date": "2017-05-24",
+    "label": 1,
+    "probability_up": 0.5575774220786153,
+    "baseline_probability_up": 0.5666666666666667
+  },
+  {
+    "as_of": "2017-05-24",
+    "target_date": "2017-05-25",
+    "label": 0,
+    "probability_up": 0.5428002853054146,
+    "baseline_probability_up": 0.5833333333333334
+  },
+  {
+    "as_of": "2017-05-25",
+    "target_date": "2017-05-26",
+    "label": 1,
+    "probability_up": 0.5337378490786513,
+    "baseline_probability_up": 0.5666666666666667
+  },
+  {
+    "as_of": "2017-05-26",
+    "target_date": "2017-05-30",
+    "label": 1,
+    "probability_up": 0.535882175149119,
+    "baseline_probability_up": 0.5833333333333334
+  },
+  {
+    "as_of": "2017-05-30",
+    "target_date": "2017-05-31",
+    "label": 0,
+    "probability_up": 0.5016302598653605,
+    "baseline_probability_up": 0.6
+  },
+  {
+    "as_of": "2017-05-31",
+    "target_date": "2017-06-01",
+    "label": 1,
+    "probability_up": 0.518170721739002,
+    "baseline_probability_up": 0.6
+  },
+  {
+    "as_of": "2017-06-01",
+    "target_date": "2017-06-02",
+    "label": 0,
+    "probability_up": 0.48342805596847055,
+    "baseline_probability_up": 0.6
+  },
+  {
+    "as_of": "2017-06-02",
+    "target_date": "2017-06-05",
+    "label": 1,
+    "probability_up": 0.47256310826081965,
+    "baseline_probability_up": 0.6
+  },
+  {
+    "as_of": "2017-06-05",
+    "target_date": "2017-06-06",
+    "label": 0,
+    "probability_up": 0.4803776786494451,
+    "baseline_probability_up": 0.6166666666666667
+  },
+  {
+    "as_of": "2017-06-06",
+    "target_date": "2017-06-07",
+    "label": 1,
+    "probability_up": 0.4624904060432058,
+    "baseline_probability_up": 0.6
+  },
+  {
+    "as_of": "2017-06-07",
+    "target_date": "2017-06-08",
+    "label": 1,
+    "probability_up": 0.4526998525821791,
+    "baseline_probability_up": 0.6
+  },
+  {
+    "as_of": "2017-06-08",
+    "target_date": "2017-06-09",
+    "label": 0,
+    "probability_up": 0.5798927873232083,
+    "baseline_probability_up": 0.6166666666666667
+  },
+  {
+    "as_of": "2017-06-09",
+    "target_date": "2017-06-12",
+    "label": 1,
+    "probability_up": 0.7632441680834395,
+    "baseline_probability_up": 0.6
+  },
+  {
+    "as_of": "2017-06-12",
+    "target_date": "2017-06-13",
+    "label": 1,
+    "probability_up": 0.5285688879132829,
+    "baseline_probability_up": 0.6
+  },
+  {
+    "as_of": "2017-06-13",
+    "target_date": "2017-06-14",
+    "label": 1,
+    "probability_up": 0.6478065956586625,
+    "baseline_probability_up": 0.6
+  },
+  {
+    "as_of": "2017-06-14",
+    "target_date": "2017-06-15",
+    "label": 1,
+    "probability_up": 0.5959380375911661,
+    "baseline_probability_up": 0.6
+  },
+  {
+    "as_of": "2017-06-15",
+    "target_date": "2017-06-16",
+    "label": 0,
+    "probability_up": 0.48987953483779434,
+    "baseline_probability_up": 0.6166666666666667
+  },
+  {
+    "as_of": "2017-06-16",
+    "target_date": "2017-06-19",
+    "label": 1,
+    "probability_up": 0.5160006299535405,
+    "baseline_probability_up": 0.6
+  },
+  {
+    "as_of": "2017-06-19",
+    "target_date": "2017-06-20",
+    "label": 0,
+    "probability_up": 0.5400533145352424,
+    "baseline_probability_up": 0.6166666666666667
+  },
+  {
+    "as_of": "2017-06-20",
+    "target_date": "2017-06-21",
+    "label": 1,
+    "probability_up": 0.5660334902569288,
+    "baseline_probability_up": 0.6
+  },
+  {
+    "as_of": "2017-06-21",
+    "target_date": "2017-06-22",
+    "label": 0,
+    "probability_up": 0.5382825200070519,
+    "baseline_probability_up": 0.6
+  },
+  {
+    "as_of": "2017-06-22",
+    "target_date": "2017-06-23",
+    "label": 0,
+    "probability_up": 0.5474813061394823,
+    "baseline_probability_up": 0.6
+  },
+  {
+    "as_of": "2017-06-23",
+    "target_date": "2017-06-26",
+    "label": 0,
+    "probability_up": 0.5679687102649666,
+    "baseline_probability_up": 0.6
+  },
+  {
+    "as_of": "2017-06-26",
+    "target_date": "2017-06-27",
+    "label": 0,
+    "probability_up": 0.5801029169225028,
+    "baseline_probability_up": 0.5833333333333334
+  },
+  {
+    "as_of": "2017-06-27",
+    "target_date": "2017-06-28",
+    "label": 1,
+    "probability_up": 0.5719913042935687,
+    "baseline_probability_up": 0.5833333333333334
+  },
+  {
+    "as_of": "2017-06-28",
+    "target_date": "2017-06-29",
+    "label": 0,
+    "probability_up": 0.5829534679470948,
+    "baseline_probability_up": 0.6
+  },
+  {
+    "as_of": "2017-06-29",
+    "target_date": "2017-06-30",
+    "label": 0,
+    "probability_up": 0.6115880920129784,
+    "baseline_probability_up": 0.6
+  },
+  {
+    "as_of": "2017-06-30",
+    "target_date": "2017-07-03",
+    "label": 0,
+    "probability_up": 0.5896087916903959,
+    "baseline_probability_up": 0.6
+  },
+  {
+    "as_of": "2017-07-03",
+    "target_date": "2017-07-05",
+    "label": 1,
+    "probability_up": 0.6594631935720586,
+    "baseline_probability_up": 0.5833333333333334
+  },
+  {
+    "as_of": "2017-07-05",
+    "target_date": "2017-07-06",
+    "label": 1,
+    "probability_up": 0.60923278546949,
+    "baseline_probability_up": 0.6
+  },
+  {
+    "as_of": "2017-07-06",
+    "target_date": "2017-07-07",
+    "label": 1,
+    "probability_up": 0.6238489315323527,
+    "baseline_probability_up": 0.6166666666666667
+  },
+  {
+    "as_of": "2017-07-07",
+    "target_date": "2017-07-10",
+    "label": 1,
+    "probability_up": 0.6355023952043168,
+    "baseline_probability_up": 0.6166666666666667
+  },
+  {
+    "as_of": "2017-07-10",
+    "target_date": "2017-07-11",
+    "label": 1,
+    "probability_up": 0.6350449721257083,
+    "baseline_probability_up": 0.6333333333333333
+  },
+  {
+    "as_of": "2017-07-11",
+    "target_date": "2017-07-12",
+    "label": 1,
+    "probability_up": 0.6172892347071944,
+    "baseline_probability_up": 0.65
+  },
+  {
+    "as_of": "2017-07-12",
+    "target_date": "2017-07-13",
+    "label": 0,
+    "probability_up": 0.621653223120231,
+    "baseline_probability_up": 0.65
+  },
+  {
+    "as_of": "2017-07-13",
+    "target_date": "2017-07-14",
+    "label": 1,
+    "probability_up": 0.6351885107399386,
+    "baseline_probability_up": 0.6333333333333333
+  },
+  {
+    "as_of": "2017-07-14",
+    "target_date": "2017-07-17",
+    "label": 0,
+    "probability_up": 0.5802729887383709,
+    "baseline_probability_up": 0.6333333333333333
+  },
+  {
+    "as_of": "2017-07-17",
+    "target_date": "2017-07-18",
+    "label": 1,
+    "probability_up": 0.6039861394995588,
+    "baseline_probability_up": 0.6166666666666667
+  },
+  {
+    "as_of": "2017-07-18",
+    "target_date": "2017-07-19",
+    "label": 0,
+    "probability_up": 0.5619591756354658,
+    "baseline_probability_up": 0.6166666666666667
+  },
+  {
+    "as_of": "2017-07-19",
+    "target_date": "2017-07-20",
+    "label": 1,
+    "probability_up": 0.5508355337792763,
+    "baseline_probability_up": 0.6
+  },
+  {
+    "as_of": "2017-07-20",
+    "target_date": "2017-07-21",
+    "label": 1,
+    "probability_up": 0.5575288152983205,
+    "baseline_probability_up": 0.6
+  },
+  {
+    "as_of": "2017-07-21",
+    "target_date": "2017-07-24",
+    "label": 0,
+    "probability_up": 0.5333990970970881,
+    "baseline_probability_up": 0.6166666666666667
+  },
+  {
+    "as_of": "2017-07-24",
+    "target_date": "2017-07-25",
+    "label": 0,
+    "probability_up": 0.5315405099965942,
+    "baseline_probability_up": 0.6
+  },
+  {
+    "as_of": "2017-07-25",
+    "target_date": "2017-07-26",
+    "label": 1,
+    "probability_up": 0.5032645551444085,
+    "baseline_probability_up": 0.6
+  },
+  {
+    "as_of": "2017-07-26",
+    "target_date": "2017-07-27",
+    "label": 0,
+    "probability_up": 0.5229912619896113,
+    "baseline_probability_up": 0.6
+  },
+  {
+    "as_of": "2017-07-27",
+    "target_date": "2017-07-28",
+    "label": 1,
+    "probability_up": 0.6227318296801507,
+    "baseline_probability_up": 0.6
+  },
+  {
+    "as_of": "2017-07-28",
+    "target_date": "2017-07-31",
+    "label": 0,
+    "probability_up": 0.5101583075692507,
+    "baseline_probability_up": 0.6
+  },
+  {
+    "as_of": "2017-07-31",
+    "target_date": "2017-08-01",
+    "label": 1,
+    "probability_up": 0.5503143115554453,
+    "baseline_probability_up": 0.6
+  },
+  {
+    "as_of": "2017-08-01",
+    "target_date": "2017-08-02",
+    "label": 0,
+    "probability_up": 0.4870470121247906,
+    "baseline_probability_up": 0.6
+  },
+  {
+    "as_of": "2017-08-02",
+    "target_date": "2017-08-03",
+    "label": 1,
+    "probability_up": 0.5296141541467491,
+    "baseline_probability_up": 0.6
+  },
+  {
+    "as_of": "2017-08-03",
+    "target_date": "2017-08-04",
+    "label": 1,
+    "probability_up": 0.49148758005758847,
+    "baseline_probability_up": 0.6
+  },
+  {
+    "as_of": "2017-08-04",
+    "target_date": "2017-08-07",
+    "label": 1,
+    "probability_up": 0.5061171081706288,
+    "baseline_probability_up": 0.6
+  },
+  {
+    "as_of": "2017-08-07",
+    "target_date": "2017-08-08",
+    "label": 0,
+    "probability_up": 0.5186044494033417,
+    "baseline_probability_up": 0.6
+  },
+  {
+    "as_of": "2017-08-08",
+    "target_date": "2017-08-09",
+    "label": 1,
+    "probability_up": 0.564384990131817,
+    "baseline_probability_up": 0.5833333333333334
+  },
+  {
+    "as_of": "2017-08-09",
+    "target_date": "2017-08-10",
+    "label": 0,
+    "probability_up": 0.5211045235007075,
+    "baseline_probability_up": 0.5833333333333334
+  },
+  {
+    "as_of": "2017-08-10",
+    "target_date": "2017-08-11",
+    "label": 0,
+    "probability_up": 0.5679326016128703,
+    "baseline_probability_up": 0.5666666666666667
+  },
+  {
+    "as_of": "2017-08-11",
+    "target_date": "2017-08-14",
+    "label": 1,
+    "probability_up": 0.48736605116253884,
+    "baseline_probability_up": 0.5666666666666667
+  },
+  {
+    "as_of": "2017-08-14",
+    "target_date": "2017-08-15",
+    "label": 0,
+    "probability_up": 0.605201229550007,
+    "baseline_probability_up": 0.5666666666666667
+  },
+  {
+    "as_of": "2017-08-15",
+    "target_date": "2017-08-16",
+    "label": 0,
+    "probability_up": 0.6360508002539952,
+    "baseline_probability_up": 0.55
+  },
+  {
+    "as_of": "2017-08-16",
+    "target_date": "2017-08-17",
+    "label": 0,
+    "probability_up": 0.6167082741815684,
+    "baseline_probability_up": 0.5333333333333333
+  },
+  {
+    "as_of": "2017-08-17",
+    "target_date": "2017-08-18",
+    "label": 1,
+    "probability_up": 0.6268868331733883,
+    "baseline_probability_up": 0.5333333333333333
+  },
+  {
+    "as_of": "2017-08-18",
+    "target_date": "2017-08-21",
+    "label": 0,
+    "probability_up": 0.6482145600630358,
+    "baseline_probability_up": 0.5333333333333333
+  },
+  {
+    "as_of": "2017-08-21",
+    "target_date": "2017-08-22",
+    "label": 1,
+    "probability_up": 0.5944215682902275,
+    "baseline_probability_up": 0.5333333333333333
+  },
+  {
+    "as_of": "2017-08-22",
+    "target_date": "2017-08-23",
+    "label": 1,
+    "probability_up": 0.574201721348058,
+    "baseline_probability_up": 0.5333333333333333
+  },
+  {
+    "as_of": "2017-08-23",
+    "target_date": "2017-08-24",
+    "label": 0,
+    "probability_up": 0.5907587470862032,
+    "baseline_probability_up": 0.5333333333333333
+  },
+  {
+    "as_of": "2017-08-24",
+    "target_date": "2017-08-25",
+    "label": 0,
+    "probability_up": 0.5886697080546963,
+    "baseline_probability_up": 0.5333333333333333
+  },
+  {
+    "as_of": "2017-08-25",
+    "target_date": "2017-08-28",
+    "label": 1,
+    "probability_up": 0.5911391664401998,
+    "baseline_probability_up": 0.5166666666666667
+  },
+  {
+    "as_of": "2017-08-28",
+    "target_date": "2017-08-29",
+    "label": 0,
+    "probability_up": 0.5736667645236164,
+    "baseline_probability_up": 0.5333333333333333
+  },
+  {
+    "as_of": "2017-08-29",
+    "target_date": "2017-08-30",
+    "label": 1,
+    "probability_up": 0.55894880171923,
+    "baseline_probability_up": 0.5166666666666667
+  },
+  {
+    "as_of": "2017-08-30",
+    "target_date": "2017-08-31",
+    "label": 1,
+    "probability_up": 0.5481695947701847,
+    "baseline_probability_up": 0.5333333333333333
+  },
+  {
+    "as_of": "2017-08-31",
+    "target_date": "2017-09-01",
+    "label": 1,
+    "probability_up": 0.5605401415838775,
+    "baseline_probability_up": 0.5333333333333333
+  },
+  {
+    "as_of": "2017-09-01",
+    "target_date": "2017-09-05",
+    "label": 0,
+    "probability_up": 0.569056152219073,
+    "baseline_probability_up": 0.5333333333333333
+  },
+  {
+    "as_of": "2017-09-05",
+    "target_date": "2017-09-06",
+    "label": 0,
+    "probability_up": 0.5845621973725222,
+    "baseline_probability_up": 0.5333333333333333
+  },
+  {
+    "as_of": "2017-09-06",
+    "target_date": "2017-09-07",
+    "label": 1,
+    "probability_up": 0.5902640055552449,
+    "baseline_probability_up": 0.5166666666666667
+  },
+  {
+    "as_of": "2017-09-07",
+    "target_date": "2017-09-08",
+    "label": 0,
+    "probability_up": 0.5940820477544351,
+    "baseline_probability_up": 0.5166666666666667
+  },
+  {
+    "as_of": "2017-09-08",
+    "target_date": "2017-09-11",
+    "label": 1,
+    "probability_up": 0.5619516098797429,
+    "baseline_probability_up": 0.5
+  },
+  {
+    "as_of": "2017-09-11",
+    "target_date": "2017-09-12",
+    "label": 1,
+    "probability_up": 0.5290092717971198,
+    "baseline_probability_up": 0.5
+  },
+  {
+    "as_of": "2017-09-12",
+    "target_date": "2017-09-13",
+    "label": 1,
+    "probability_up": 0.567145331343483,
+    "baseline_probability_up": 0.5166666666666667
+  },
+  {
+    "as_of": "2017-09-13",
+    "target_date": "2017-09-14",
+    "label": 0,
+    "probability_up": 0.529228618179661,
+    "baseline_probability_up": 0.5166666666666667
+  },
+  {
+    "as_of": "2017-09-14",
+    "target_date": "2017-09-15",
+    "label": 1,
+    "probability_up": 0.5334269134979491,
+    "baseline_probability_up": 0.5166666666666667
+  },
+  {
+    "as_of": "2017-09-15",
+    "target_date": "2017-09-18",
+    "label": 1,
+    "probability_up": 0.5303601326626122,
+    "baseline_probability_up": 0.5166666666666667
+  },
+  {
+    "as_of": "2017-09-18",
+    "target_date": "2017-09-19",
+    "label": 0,
+    "probability_up": 0.5421704928371175,
+    "baseline_probability_up": 0.5333333333333333
+  },
+  {
+    "as_of": "2017-09-19",
+    "target_date": "2017-09-20",
+    "label": 0,
+    "probability_up": 0.5289581026222847,
+    "baseline_probability_up": 0.5333333333333333
+  },
+  {
+    "as_of": "2017-09-20",
+    "target_date": "2017-09-21",
+    "label": 0,
+    "probability_up": 0.5512150581019,
+    "baseline_probability_up": 0.5333333333333333
+  },
+  {
+    "as_of": "2017-09-21",
+    "target_date": "2017-09-22",
+    "label": 0,
+    "probability_up": 0.5152089423777368,
+    "baseline_probability_up": 0.5333333333333333
+  },
+  {
+    "as_of": "2017-09-22",
+    "target_date": "2017-09-25",
+    "label": 0,
+    "probability_up": 0.5217724464338916,
+    "baseline_probability_up": 0.5166666666666667
+  },
+  {
+    "as_of": "2017-09-25",
+    "target_date": "2017-09-26",
+    "label": 1,
+    "probability_up": 0.5404727860534523,
+    "baseline_probability_up": 0.5166666666666667
+  },
+  {
+    "as_of": "2017-09-26",
+    "target_date": "2017-09-27",
+    "label": 1,
+    "probability_up": 0.5653324097681774,
+    "baseline_probability_up": 0.5333333333333333
+  },
+  {
+    "as_of": "2017-09-27",
+    "target_date": "2017-09-28",
+    "label": 0,
+    "probability_up": 0.5518443010150468,
+    "baseline_probability_up": 0.55
+  },
+  {
+    "as_of": "2017-09-28",
+    "target_date": "2017-09-29",
+    "label": 1,
+    "probability_up": 0.5492873077389654,
+    "baseline_probability_up": 0.5333333333333333
+  },
+  {
+    "as_of": "2017-09-29",
+    "target_date": "2017-10-02",
+    "label": 1,
+    "probability_up": 0.5615792683546944,
+    "baseline_probability_up": 0.5333333333333333
+  },
+  {
+    "as_of": "2017-10-02",
+    "target_date": "2017-10-03",
+    "label": 1,
+    "probability_up": 0.5893582121293375,
+    "baseline_probability_up": 0.5333333333333333
+  },
+  {
+    "as_of": "2017-10-03",
+    "target_date": "2017-10-04",
+    "label": 1,
+    "probability_up": 0.5399269459665159,
+    "baseline_probability_up": 0.5333333333333333
+  },
+  {
+    "as_of": "2017-10-04",
+    "target_date": "2017-10-05",
+    "label": 0,
+    "probability_up": 0.5292676730869027,
+    "baseline_probability_up": 0.5333333333333333
+  },
+  {
+    "as_of": "2017-10-05",
+    "target_date": "2017-10-06",
+    "label": 1,
+    "probability_up": 0.5303759648727829,
+    "baseline_probability_up": 0.5166666666666667
+  },
+  {
+    "as_of": "2017-10-06",
+    "target_date": "2017-10-09",
+    "label": 1,
+    "probability_up": 0.49866296966116436,
+    "baseline_probability_up": 0.5333333333333333
+  },
+  {
+    "as_of": "2017-10-09",
+    "target_date": "2017-10-10",
+    "label": 1,
+    "probability_up": 0.5374822399064461,
+    "baseline_probability_up": 0.5333333333333333
+  },
+  {
+    "as_of": "2017-10-10",
+    "target_date": "2017-10-11",
+    "label": 1,
+    "probability_up": 0.5684486860251644,
+    "baseline_probability_up": 0.55
+  },
+  {
+    "as_of": "2017-10-11",
+    "target_date": "2017-10-12",
+    "label": 1,
+    "probability_up": 0.5290967564360907,
+    "baseline_probability_up": 0.55
+  },
+  {
+    "as_of": "2017-10-12",
+    "target_date": "2017-10-13",
+    "label": 1,
+    "probability_up": 0.5200099007207027,
+    "baseline_probability_up": 0.5666666666666667
+  },
+  {
+    "as_of": "2017-10-13",
+    "target_date": "2017-10-16",
+    "label": 1,
+    "probability_up": 0.5381034712487026,
+    "baseline_probability_up": 0.5666666666666667
+  },
+  {
+    "as_of": "2017-10-16",
+    "target_date": "2017-10-17",
+    "label": 0,
+    "probability_up": 0.5516206422173189,
+    "baseline_probability_up": 0.5666666666666667
+  },
+  {
+    "as_of": "2017-10-17",
+    "target_date": "2017-10-18",
+    "label": 0,
+    "probability_up": 0.5190719362782366,
+    "baseline_probability_up": 0.5666666666666667
+  },
+  {
+    "as_of": "2017-10-18",
+    "target_date": "2017-10-19",
+    "label": 1,
+    "probability_up": 0.5272406344523592,
+    "baseline_probability_up": 0.5666666666666667
+  },
+  {
+    "as_of": "2017-10-19",
+    "target_date": "2017-10-20",
+    "label": 0,
+    "probability_up": 0.4893264644459652,
+    "baseline_probability_up": 0.5666666666666667
+  },
+  {
+    "as_of": "2017-10-20",
+    "target_date": "2017-10-23",
+    "label": 0,
+    "probability_up": 0.49441388830714594,
+    "baseline_probability_up": 0.5666666666666667
+  },
+  {
+    "as_of": "2017-10-23",
+    "target_date": "2017-10-24",
+    "label": 1,
+    "probability_up": 0.448173381259035,
+    "baseline_probability_up": 0.55
+  },
+  {
+    "as_of": "2017-10-24",
+    "target_date": "2017-10-25",
+    "label": 0,
+    "probability_up": 0.4466049736086965,
+    "baseline_probability_up": 0.5666666666666667
+  },
+  {
+    "as_of": "2017-10-25",
+    "target_date": "2017-10-26",
+    "label": 1,
+    "probability_up": 0.48728066775367973,
+    "baseline_probability_up": 0.55
+  },
+  {
+    "as_of": "2017-10-26",
+    "target_date": "2017-10-27",
+    "label": 1,
+    "probability_up": 0.47220710057634857,
+    "baseline_probability_up": 0.5666666666666667
+  },
+  {
+    "as_of": "2017-10-27",
+    "target_date": "2017-10-30",
+    "label": 1,
+    "probability_up": 0.5093298731389949,
+    "baseline_probability_up": 0.5666666666666667
+  },
+  {
+    "as_of": "2017-10-30",
+    "target_date": "2017-10-31",
+    "label": 1,
+    "probability_up": 0.5111178524741473,
+    "baseline_probability_up": 0.5666666666666667
+  },
+  {
+    "as_of": "2017-10-31",
+    "target_date": "2017-11-01",
+    "label": 1,
+    "probability_up": 0.49747773451276994,
+    "baseline_probability_up": 0.5666666666666667
+  },
+  {
+    "as_of": "2017-11-01",
+    "target_date": "2017-11-02",
+    "label": 0,
+    "probability_up": 0.5251007710908766,
+    "baseline_probability_up": 0.5833333333333334
+  },
+  {
+    "as_of": "2017-11-02",
+    "target_date": "2017-11-03",
+    "label": 1,
+    "probability_up": 0.4985057934997438,
+    "baseline_probability_up": 0.5666666666666667
+  },
+  {
+    "as_of": "2017-11-03",
+    "target_date": "2017-11-06",
+    "label": 1,
+    "probability_up": 0.4805248412281734,
+    "baseline_probability_up": 0.5833333333333334
+  },
+  {
+    "as_of": "2017-11-06",
+    "target_date": "2017-11-07",
+    "label": 1,
+    "probability_up": 0.4716892532154172,
+    "baseline_probability_up": 0.6
+  },
+  {
+    "as_of": "2017-11-07",
+    "target_date": "2017-11-08",
+    "label": 0,
+    "probability_up": 0.4743568635085573,
+    "baseline_probability_up": 0.6
+  },
+  {
+    "as_of": "2017-11-08",
+    "target_date": "2017-11-09",
+    "label": 0,
+    "probability_up": 0.49553188690113764,
+    "baseline_probability_up": 0.6
+  },
+  {
+    "as_of": "2017-11-09",
+    "target_date": "2017-11-10",
+    "label": 1,
+    "probability_up": 0.4469276359241685,
+    "baseline_probability_up": 0.6
+  },
+  {
+    "as_of": "2017-11-10",
+    "target_date": "2017-11-13",
+    "label": 0,
+    "probability_up": 0.5193716475363738,
+    "baseline_probability_up": 0.6166666666666667
+  },
+  {
+    "as_of": "2017-11-13",
+    "target_date": "2017-11-14",
+    "label": 1,
+    "probability_up": 0.5622190284378848,
+    "baseline_probability_up": 0.6
+  },
+  {
+    "as_of": "2017-11-14",
+    "target_date": "2017-11-15",
+    "label": 0,
+    "probability_up": 0.5148123272402926,
+    "baseline_probability_up": 0.6166666666666667
+  },
+  {
+    "as_of": "2017-11-15",
+    "target_date": "2017-11-16",
+    "label": 1,
+    "probability_up": 0.5308552083818299,
+    "baseline_probability_up": 0.6
+  },
+  {
+    "as_of": "2017-11-16",
+    "target_date": "2017-11-17",
+    "label": 0,
+    "probability_up": 0.5455118960751251,
+    "baseline_probability_up": 0.6
+  },
+  {
+    "as_of": "2017-11-17",
+    "target_date": "2017-11-20",
+    "label": 1,
+    "probability_up": 0.5233665556300824,
+    "baseline_probability_up": 0.6
+  },
+  {
+    "as_of": "2017-11-20",
+    "target_date": "2017-11-21",
+    "label": 1,
+    "probability_up": 0.5119150544607338,
+    "baseline_probability_up": 0.6166666666666667
+  },
+  {
+    "as_of": "2017-11-21",
+    "target_date": "2017-11-22",
+    "label": 0,
+    "probability_up": 0.5105696426631413,
+    "baseline_probability_up": 0.6166666666666667
+  },
+  {
+    "as_of": "2017-11-22",
+    "target_date": "2017-11-24",
+    "label": 1,
+    "probability_up": 0.5069620330494721,
+    "baseline_probability_up": 0.6166666666666667
+  },
+  {
+    "as_of": "2017-11-24",
+    "target_date": "2017-11-27",
+    "label": 0,
+    "probability_up": 0.502990360115464,
+    "baseline_probability_up": 0.6166666666666667
+  },
+  {
+    "as_of": "2017-11-27",
+    "target_date": "2017-11-28",
+    "label": 0,
+    "probability_up": 0.5171998728475127,
+    "baseline_probability_up": 0.6
+  },
+  {
+    "as_of": "2017-11-28",
+    "target_date": "2017-11-29",
+    "label": 0,
+    "probability_up": 0.5303465804232302,
+    "baseline_probability_up": 0.5833333333333334
+  },
+  {
+    "as_of": "2017-11-29",
+    "target_date": "2017-11-30",
+    "label": 1,
+    "probability_up": 0.6341343151659137,
+    "baseline_probability_up": 0.5833333333333334
+  },
+  {
+    "as_of": "2017-11-30",
+    "target_date": "2017-12-01",
+    "label": 0,
+    "probability_up": 0.5508320370058638,
+    "baseline_probability_up": 0.6
+  },
+  {
+    "as_of": "2017-12-01",
+    "target_date": "2017-12-04",
+    "label": 0,
+    "probability_up": 0.5842679641976742,
+    "baseline_probability_up": 0.5833333333333334
+  },
+  {
+    "as_of": "2017-12-04",
+    "target_date": "2017-12-05",
+    "label": 1,
+    "probability_up": 0.6864606073002416,
+    "baseline_probability_up": 0.5833333333333334
+  },
+  {
+    "as_of": "2017-12-05",
+    "target_date": "2017-12-06",
+    "label": 1,
+    "probability_up": 0.6000220322421054,
+    "baseline_probability_up": 0.5833333333333334
+  },
+  {
+    "as_of": "2017-12-06",
+    "target_date": "2017-12-07",
+    "label": 1,
+    "probability_up": 0.6196390202342787,
+    "baseline_probability_up": 0.5833333333333334
+  },
+  {
+    "as_of": "2017-12-07",
+    "target_date": "2017-12-08",
+    "label": 0,
+    "probability_up": 0.6188475342240114,
+    "baseline_probability_up": 0.5833333333333334
+  },
+  {
+    "as_of": "2017-12-08",
+    "target_date": "2017-12-11",
+    "label": 1,
+    "probability_up": 0.6212937582661315,
+    "baseline_probability_up": 0.5833333333333334
+  },
+  {
+    "as_of": "2017-12-11",
+    "target_date": "2017-12-12",
+    "label": 0,
+    "probability_up": 0.6050293490833855,
+    "baseline_probability_up": 0.5833333333333334
+  },
+  {
+    "as_of": "2017-12-12",
+    "target_date": "2017-12-13",
+    "label": 0,
+    "probability_up": 0.6069914877824073,
+    "baseline_probability_up": 0.5666666666666667
+  },
+  {
+    "as_of": "2017-12-13",
+    "target_date": "2017-12-14",
+    "label": 1,
+    "probability_up": 0.6443215276225454,
+    "baseline_probability_up": 0.5666666666666667
+  },
+  {
+    "as_of": "2017-12-14",
+    "target_date": "2017-12-15",
+    "label": 1,
+    "probability_up": 0.5979293568239146,
+    "baseline_probability_up": 0.5833333333333334
+  },
+  {
+    "as_of": "2017-12-15",
+    "target_date": "2017-12-18",
+    "label": 1,
+    "probability_up": 0.6286456226478062,
+    "baseline_probability_up": 0.6
+  },
+  {
+    "as_of": "2017-12-18",
+    "target_date": "2017-12-19",
+    "label": 0,
+    "probability_up": 0.6409651523584897,
+    "baseline_probability_up": 0.6166666666666667
+  },
+  {
+    "as_of": "2017-12-19",
+    "target_date": "2017-12-20",
+    "label": 1,
+    "probability_up": 0.627672210165497,
+    "baseline_probability_up": 0.6166666666666667
+  },
+  {
+    "as_of": "2017-12-20",
+    "target_date": "2017-12-21",
+    "label": 0,
+    "probability_up": 0.6374618679574604,
+    "baseline_probability_up": 0.6166666666666667
+  },
+  {
+    "as_of": "2017-12-21",
+    "target_date": "2017-12-22",
+    "label": 0,
+    "probability_up": 0.6228327025484691,
+    "baseline_probability_up": 0.6
+  },
+  {
+    "as_of": "2017-12-22",
+    "target_date": "2017-12-26",
+    "label": 1,
+    "probability_up": 0.6049404430618391,
+    "baseline_probability_up": 0.6
+  },
+  {
+    "as_of": "2017-12-26",
+    "target_date": "2017-12-27",
+    "label": 0,
+    "probability_up": 0.5885298250723432,
+    "baseline_probability_up": 0.6
+  },
+  {
+    "as_of": "2017-12-27",
+    "target_date": "2017-12-28",
+    "label": 1,
+    "probability_up": 0.5862629781272566,
+    "baseline_probability_up": 0.5833333333333334
+  },
+  {
+    "as_of": "2017-12-28",
+    "target_date": "2017-12-29",
+    "label": 0,
+    "probability_up": 0.5429631325232568,
+    "baseline_probability_up": 0.5833333333333334
+  },
+  {
+    "as_of": "2017-12-29",
+    "target_date": "2018-01-02",
+    "label": 1,
+    "probability_up": 0.5896498658419945,
+    "baseline_probability_up": 0.5666666666666667
+  },
+  {
+    "as_of": "2018-01-02",
+    "target_date": "2018-01-03",
+    "label": 1,
+    "probability_up": 0.5718053519137802,
+    "baseline_probability_up": 0.5833333333333334
+  },
+  {
+    "as_of": "2018-01-03",
+    "target_date": "2018-01-04",
+    "label": 1,
+    "probability_up": 0.5786544517775295,
+    "baseline_probability_up": 0.5833333333333334
+  },
+  {
+    "as_of": "2018-01-04",
+    "target_date": "2018-01-05",
+    "label": 1,
+    "probability_up": 0.5877635430510464,
+    "baseline_probability_up": 0.5833333333333334
+  },
+  {
+    "as_of": "2018-01-05",
+    "target_date": "2018-01-08",
+    "label": 1,
+    "probability_up": 0.5491749763705125,
+    "baseline_probability_up": 0.5833333333333334
+  },
+  {
+    "as_of": "2018-01-08",
+    "target_date": "2018-01-09",
+    "label": 0,
+    "probability_up": 0.5618804905288359,
+    "baseline_probability_up": 0.5833333333333334
+  },
+  {
+    "as_of": "2018-01-09",
+    "target_date": "2018-01-10",
+    "label": 1,
+    "probability_up": 0.5600861305263702,
+    "baseline_probability_up": 0.5666666666666667
+  },
+  {
+    "as_of": "2018-01-10",
+    "target_date": "2018-01-11",
+    "label": 1,
+    "probability_up": 0.48893237683914886,
+    "baseline_probability_up": 0.5666666666666667
+  },
+  {
+    "as_of": "2018-01-11",
+    "target_date": "2018-01-12",
+    "label": 0,
+    "probability_up": 0.494934468001569,
+    "baseline_probability_up": 0.5666666666666667
+  },
+  {
+    "as_of": "2018-01-12",
+    "target_date": "2018-01-16",
+    "label": 0,
+    "probability_up": 0.4770324828255339,
+    "baseline_probability_up": 0.5666666666666667
+  },
+  {
+    "as_of": "2018-01-16",
+    "target_date": "2018-01-17",
+    "label": 1,
+    "probability_up": 0.4980377032108779,
+    "baseline_probability_up": 0.5666666666666667
+  },
+  {
+    "as_of": "2018-01-17",
+    "target_date": "2018-01-18",
+    "label": 0,
+    "probability_up": 0.4907568993295904,
+    "baseline_probability_up": 0.5666666666666667
+  },
+  {
+    "as_of": "2018-01-18",
+    "target_date": "2018-01-19",
+    "label": 1,
+    "probability_up": 0.4899375186646831,
+    "baseline_probability_up": 0.5666666666666667
+  },
+  {
+    "as_of": "2018-01-19",
+    "target_date": "2018-01-22",
+    "label": 1,
+    "probability_up": 0.48458562961737006,
+    "baseline_probability_up": 0.5833333333333334
+  },
+  {
+    "as_of": "2018-01-22",
+    "target_date": "2018-01-23",
+    "label": 1,
+    "probability_up": 0.49673041882932756,
+    "baseline_probability_up": 0.5833333333333334
+  },
+  {
+    "as_of": "2018-01-23",
+    "target_date": "2018-01-24",
+    "label": 0,
+    "probability_up": 0.4978729103448768,
+    "baseline_probability_up": 0.6
+  },
+  {
+    "as_of": "2018-01-24",
+    "target_date": "2018-01-25",
+    "label": 1,
+    "probability_up": 0.5039663572553192,
+    "baseline_probability_up": 0.5833333333333334
+  },
+  {
+    "as_of": "2018-01-25",
+    "target_date": "2018-01-26",
+    "label": 1,
+    "probability_up": 0.4947230398540347,
+    "baseline_probability_up": 0.5833333333333334
+  },
+  {
+    "as_of": "2018-01-26",
+    "target_date": "2018-01-29",
+    "label": 1,
+    "probability_up": 0.48637687005063096,
+    "baseline_probability_up": 0.5833333333333334
+  },
+  {
+    "as_of": "2018-01-29",
+    "target_date": "2018-01-30",
+    "label": 0,
+    "probability_up": 0.4992025557201666,
+    "baseline_probability_up": 0.5833333333333334
+  },
+  {
+    "as_of": "2018-01-30",
+    "target_date": "2018-01-31",
+    "label": 1,
+    "probability_up": 0.45257691748033474,
+    "baseline_probability_up": 0.5666666666666667
+  },
+  {
+    "as_of": "2018-01-31",
+    "target_date": "2018-02-01",
+    "label": 0,
+    "probability_up": 0.4812143301984102,
+    "baseline_probability_up": 0.5833333333333334
+  },
+  {
+    "as_of": "2018-02-01",
+    "target_date": "2018-02-02",
+    "label": 0,
+    "probability_up": 0.49298077519537103,
+    "baseline_probability_up": 0.5666666666666667
+  },
+  {
+    "as_of": "2018-02-02",
+    "target_date": "2018-02-05",
+    "label": 0,
+    "probability_up": 0.47269694080770913,
+    "baseline_probability_up": 0.55
+  },
+  {
+    "as_of": "2018-02-05",
+    "target_date": "2018-02-06",
+    "label": 1,
+    "probability_up": 0.672250928949336,
+    "baseline_probability_up": 0.5333333333333333
+  },
+  {
+    "as_of": "2018-02-06",
+    "target_date": "2018-02-07",
+    "label": 1,
+    "probability_up": 0.5482410099716667,
+    "baseline_probability_up": 0.55
+  }
+]

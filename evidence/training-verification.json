@@ -1,0 +1,33 @@
+{
+  "result": "PASS",
+  "models": [
+    {
+      "model_version": "nvda-7229fea7841b",
+      "model_sha256": "bfeec30509f753597d154b28ee3ae7aa97c17307494eefdf04a1835471be808b",
+      "mlflow_run_id": "7229fea7841b47c78cca2dee306c4ba4",
+      "holdout": {
+        "brier": 0.24422821916112503,
+        "accuracy": 0.5524193548387096,
+        "balanced_accuracy": 0.5083515609465102,
+        "coverage": 1.0,
+        "samples": 248
+      },
+      "prediction_reproduction": "PASS",
+      "data_and_model_hashes": "PASS"
+    },
+    {
+      "model_version": "nvda-dddc1503d71e",
+      "model_sha256": "206b2f44081639f6fed4a407162d21403414d5e7f5be4d81d4929c414ef4d9ba",
+      "mlflow_run_id": "dddc1503d71e4ae2a6bcc1ed5789f47c",
+      "holdout": {
+        "brier": 0.24547606418964552,
+        "accuracy": 0.5051020408163265,
+        "balanced_accuracy": 0.4847452125933139,
+        "coverage": 1.0,
+        "samples": 196
+      },
+      "prediction_reproduction": "PASS",
+      "data_and_model_hashes": "PASS"
+    }
+  ]
+}

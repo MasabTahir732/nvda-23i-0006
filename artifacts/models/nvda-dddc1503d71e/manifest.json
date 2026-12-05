@@ -1,0 +1,44 @@
+{
+  "model_version": "nvda-dddc1503d71e",
+  "model_path": "artifacts/models/nvda-dddc1503d71e/model.joblib",
+  "model_sha256": "206b2f44081639f6fed4a407162d21403414d5e7f5be4d81d4929c414ef4d9ba",
+  "trained_through": "2016-04-18",
+  "data_sha256": "97f3e034be0f5deca56d32e47f10ab51bd24e6a5f8153ba2d6e28835e5484f24",
+  "data_hash_kind": "source CSV file SHA-256, not replay snapshot hash",
+  "dvc_md5": "a6181b943dfb39ad8afcdbbddb85365f",
+  "data_git_revision": "f11b9bf21fa3c44a8c1538d8f4684a9ff321a0dc",
+  "git_revision": "794c661bc42a6f5a55ad7eb8fb7b5c75d8357ba1",
+  "mlflow_run_id": "dddc1503d71e4ae2a6bcc1ed5789f47c",
+  "model_family": "logistic",
+  "feature_names": [
+    "return_1",
+    "return_2",
+    "return_5",
+    "mean_5",
+    "mean_20",
+    "volatility_5",
+    "volatility_20",
+    "range",
+    "intraday_return",
+    "volume_ratio_20"
+  ],
+  "validation_metrics": {
+    "brier": 0.24547606418964552,
+    "accuracy": 0.5051020408163265,
+    "balanced_accuracy": 0.4847452125933139,
+    "coverage": 1.0,
+    "samples": 196
+  },
+  "baseline_metrics": {
+    "brier": 0.24578373015873017,
+    "accuracy": 0.5663265306122449,
+    "balanced_accuracy": 0.49285946121389157,
+    "coverage": 1.0,
+    "samples": 196
+  },
+  "sklearn_version": "1.8.0",
+  "created_at": "2026-12-05T06:33:54.479350+00:00",
+  "lifecycle_state": "EVALUATED_CANDIDATE",
+  "serving_verified": false,
+  "reload_probability_check": 0.5941866945318508
+}
