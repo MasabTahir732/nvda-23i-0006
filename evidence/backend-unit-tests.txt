@@ -1,0 +1,23 @@
+test_canonical_hash_preserves_received_number_types_and_duplicate_order (test_data.DataTests.test_canonical_hash_preserves_received_number_types_and_duplicate_order) ... ok
+test_canonical_hash_rejects_nan (test_data.DataTests.test_canonical_hash_rejects_nan) ... ok
+test_csv_validation_and_exact_integer_volume (test_data.DataTests.test_csv_validation_and_exact_integer_volume) ... ok
+test_duplicate_and_reversed_dates (test_data.DataTests.test_duplicate_and_reversed_dates) ... ok
+test_empty_and_missing_fields (test_data.DataTests.test_empty_and_missing_fields) ... ok
+test_features_are_invariant_to_future_data (test_data.DataTests.test_features_are_invariant_to_future_data) ... ok
+test_insufficient_history_has_no_examples (test_data.DataTests.test_insufficient_history_has_no_examples) ... ok
+test_invalid_data_is_rejected_not_repaired (test_data.DataTests.test_invalid_data_is_rejected_not_repaired) ... ok
+test_invalid_middle_row_cannot_bridge_labels (test_data.DataTests.test_invalid_middle_row_cannot_bridge_labels) ... ok
+test_last_row_is_unlabeled_and_targets_are_next_sessions (test_data.DataTests.test_last_row_is_unlabeled_and_targets_are_next_sessions) ... ok
+test_tie_is_down (test_data.DataTests.test_tie_is_down) ... ok
+test_valid_and_weekend_gaps (test_data.DataTests.test_valid_and_weekend_gaps) ... ok
+test_zero_volume_allowed_and_features_finite (test_data.DataTests.test_zero_volume_allowed_and_features_finite) ... ok
+test_baseline_uses_only_matured_labels_and_last_60 (test_model.ModelTests.test_baseline_uses_only_matured_labels_and_last_60) ... ok
+test_boundary_label_is_purged (test_model.ModelTests.test_boundary_label_is_purged) ... ok
+test_holdout_changes_cannot_change_selection_or_fit_and_model_reloads (test_model.ModelTests.test_holdout_changes_cannot_change_selection_or_fit_and_model_reloads) ... ok
+test_metrics_direction_ties_and_single_class (test_model.ModelTests.test_metrics_direction_ties_and_single_class) ... ok
+test_small_training_data_rejected (test_model.ModelTests.test_small_training_data_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.434s
+
+OK

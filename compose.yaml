@@ -51,6 +51,9 @@ services:
       - alertmanager
   alertmanager:
     image: prom/alertmanager:v0.28.1
+    # The webhook stays private, but Alertmanager's non-root user must read it.
+    group_add:
+      - "${SLACK_WEBHOOK_GID:-1000}"
     command: ["--config.file=/etc/alertmanager/alertmanager.yml", "--storage.path=/alertmanager"]
     volumes:
       - ./monitoring/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro

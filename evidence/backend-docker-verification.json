@@ -1,0 +1,15 @@
+{
+  "timestamp_utc": "2026-12-05T08:02:16.284813+00:00",
+  "image_tag": "nvda-backend:local",
+  "image_id": "sha256:fcb9e11f8bbc303a3af3628a4f14cbefd2137a135d924e1e219365f12ac86ce1",
+  "image_size_bytes": 571841700,
+  "dockerfile": "Dockerfile.render",
+  "compose_path": "compose.backend.yaml",
+  "base_source_commit": "7e275e53d2463ed544e45fe34597ceb661175082",
+  "unit_tests_passed": 18,
+  "http_checks_before_restart": 12,
+  "http_checks_after_restart": 12,
+  "restart_preserves_model_and_prediction": true,
+  "scope": "Standalone saved-model prediction backend; no replay worker or automatic retraining in this image.",
+  "public_deployment_verified": false
+}

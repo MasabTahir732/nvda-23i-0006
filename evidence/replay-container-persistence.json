@@ -1,0 +1,42 @@
+{
+  "timestamp_utc": "2026-12-05T08:23:24.440175+00:00",
+  "volume": "nvda-receipts-check-20261205082241",
+  "separate_container_runs": 3,
+  "results": [
+    {
+      "phase": "seed",
+      "passed": true,
+      "attempts": 1,
+      "receipt_persisted": false,
+      "model_version": "nvda-7229fea7841b",
+      "snapshot_archived": true,
+      "mock_only": true
+    },
+    {
+      "phase": "recover",
+      "passed": true,
+      "attempts": 2,
+      "receipt_persisted": true,
+      "model_version": "nvda-7229fea7841b",
+      "snapshot_archived": true,
+      "mock_only": true
+    },
+    {
+      "phase": "recover",
+      "passed": true,
+      "attempts": 2,
+      "receipt_persisted": true,
+      "model_version": "nvda-7229fea7841b",
+      "snapshot_archived": true,
+      "mock_only": true
+    }
+  ],
+  "verified": [
+    "exact payload survives container removal",
+    "lost receipt recovered by identical retry",
+    "acceptance counted once",
+    "receipt survives second container removal",
+    "raw snapshots and evidence receipts persist"
+  ],
+  "mock_only": true
+}

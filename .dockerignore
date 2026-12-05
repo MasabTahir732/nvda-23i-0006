@@ -3,7 +3,6 @@
 .verification
 .env
 .env.*
-!.env.example
 .secrets
 **/__pycache__
 .dvc/cache
@@ -12,3 +11,5 @@
 evidence/runtime
 data/*.csv
 mlruns
+
+env.example.txt

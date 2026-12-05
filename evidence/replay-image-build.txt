@@ -1,0 +1,69 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 871B done
+#1 DONE 0.3s
+
+#2 [internal] load metadata for docker.io/library/python:3.14-slim
+#2 DONE 1.8s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 193B done
+#3 DONE 0.3s
+
+#4 [internal] load build context
+#4 DONE 0.0s
+
+#5 [1/7] FROM docker.io/library/python:3.14-slim@sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604
+#5 resolve docker.io/library/python:3.14-slim@sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604
+#5 resolve docker.io/library/python:3.14-slim@sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604 0.4s done
+#5 DONE 0.5s
+
+#4 [internal] load build context
+#4 transferring context: 78.59kB 0.0s done
+#4 DONE 0.4s
+
+#6 [2/7] WORKDIR /app
+#6 CACHED
+
+#7 [3/7] RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 && rm -rf /var/lib/apt/lists/*
+#7 CACHED
+
+#8 [4/7] COPY requirements*.txt ./
+#8 CACHED
+
+#9 [5/7] RUN pip install --no-cache-dir -r requirements.txt
+#9 CACHED
+
+#10 [6/7] COPY . .
+#10 DONE 1.6s
+
+#11 [7/7] RUN python -m dvc init --no-scm -f && python -m dvc remote add -f -d packaged artifacts/dvc-store && python -m dvc pull && mkdir -p /data && cp data/nvda.csv /data/nvda.csv
+#11 6.384 Initialized DVC repository.
+#11 6.384
+#11 6.384 What's next?
+#11 6.384 ------------
+#11 6.384 - Check out the documentation: <https://dvc.org/doc>
+#11 6.384 - Get help and share ideas: <https://dvc.org/chat>
+#11 6.384 - Star us on GitHub: <https://github.com/treeverse/dvc>
+#11 7.391 Setting 'packaged' as a default remote.
+#11 16.03 A       data/nvda.csv
+#11 16.03 1 file fetched and 1 file added
+#11 DONE 18.1s
+
+#12 exporting to image
+#12 exporting layers
+#12 exporting layers 6.4s done
+#12 exporting manifest sha256:f7e93955e73e29cb65893e1779929b385c7c4ed3ae89e8af80d7b6196a9cd9cc
+#12 exporting manifest sha256:f7e93955e73e29cb65893e1779929b385c7c4ed3ae89e8af80d7b6196a9cd9cc 0.6s done
+#12 exporting config sha256:f1cb8409131e314ff0bcd51a25193c4f51491b43c649e3de96e180154fc22160
+#12 exporting config sha256:f1cb8409131e314ff0bcd51a25193c4f51491b43c649e3de96e180154fc22160 0.7s done
+#12 exporting attestation manifest sha256:d30189a8576237acea537945745923e013cb8c3b45907ee19efb3d75075cedde
+#12 exporting attestation manifest sha256:d30189a8576237acea537945745923e013cb8c3b45907ee19efb3d75075cedde 1.7s done
+#12 exporting manifest list sha256:529434cd3b4c5b98893e5c5cc5b3a3d696ed67fb2b016bee6bdcebaa988332fb
+#12 exporting manifest list sha256:529434cd3b4c5b98893e5c5cc5b3a3d696ed67fb2b016bee6bdcebaa988332fb 0.9s done
+#12 naming to docker.io/library/nvda-replay:local
+#12 naming to docker.io/library/nvda-replay:local 0.2s done
+#12 unpacking to docker.io/library/nvda-replay:local
+#12 unpacking to docker.io/library/nvda-replay:local 0.9s done
+#12 DONE 12.0s

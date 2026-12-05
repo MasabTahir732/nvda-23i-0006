@@ -1,0 +1,63 @@
+name: Verify Prometheus to Slack delivery
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  alert:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - name: Prepare private webhook file
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+        run: |
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          value=os.environ.get('SLACK_WEBHOOK_URL','')
+          if not value:
+              raise SystemExit('SLACK_WEBHOOK_URL repository secret is required')
+          Path('.secrets').mkdir(mode=0o750)
+          path=Path('.secrets/slack_webhook_url')
+          path.write_text(value+'\n')
+          path.chmod(0o640)
+          PY
+          echo "SLACK_WEBHOOK_GID=$(id -g)" >> "$GITHUB_ENV"
+      - name: Start monitoring with an unavailable test scrape target
+        run: docker compose up -d --no-deps alertmanager prometheus
+      - name: Wait for real Slack notification and retain redacted counters
+        run: |
+          python3 - <<'PY'
+          import json,time
+          from datetime import datetime,timezone
+          from pathlib import Path
+          from urllib.request import urlopen
+          result={}
+          for attempt in range(48):
+              try:
+                  with urlopen('http://127.0.0.1:9093/metrics',timeout=5) as response:
+                      lines=response.read().decode().splitlines()
+                  values=[line for line in lines if not line.startswith('#') and 'integration="slack"' in line and ('alertmanager_notifications_total{' in line or 'alertmanager_notifications_failed_total{' in line)]
+                  total=sum(float(line.rsplit(' ',1)[1]) for line in values if line.startswith('alertmanager_notifications_total{'))
+                  failed=sum(float(line.rsplit(' ',1)[1]) for line in values if line.startswith('alertmanager_notifications_failed_total{'))
+                  result=dict(timestamp_utc=datetime.now(timezone.utc).isoformat(),slack_notification_metrics=values,successful_notifications=total-failed)
+                  if total-failed>0:
+                      break
+              except OSError:
+                  pass
+              time.sleep(5)
+          Path('evidence/slack-workflow-delivery.json').write_text(json.dumps(result,indent=2)+'\n')
+          if result.get('successful_notifications',0)<=0:
+              raise SystemExit('No successful Slack delivery observed')
+          PY
+      - name: Upload delivery evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: slack-delivery-${{ github.run_id }}
+          path: evidence/slack-workflow-delivery.json
+      - name: Stop isolated monitoring stack
+        if: always()
+        run: docker compose down

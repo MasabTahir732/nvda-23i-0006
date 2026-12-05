@@ -59,3 +59,11 @@ Windows DVC site-cache permissions and repository ownership caused initial failu
 - Offline training refuses replay mode until a currently-visible-data training path is implemented in Stage 5. This prevents accidentally training from the full CSV during replay.
 
 - Dependency correction during Stage 3: full MLflow installation was cancelled while downloading large optional numerical/Arrow wheels. Use the official `mlflow-skinny` distribution for the same tracking API with SQLite support, and pin/reuse the numerical versions already installed on this machine. The local venv inherits system packages for this run; requirements explicitly declare those versions for clean environments. This does not replace MLflow with another tool. The complete server/UI deployment remains unverified until Docker is available.
+
+## Current hosting and verification record
+
+The user selected Render Free. The current Blueprint builds the full replay backend from `Dockerfile`; the earlier lightweight image remains available separately. Render Free sleeps after inactivity and does not preserve local writes on restart. An instructor can inspect a public service while awake, but continuous replay with durable receipts needs the persistent Compose runtime or an always-on host with durable storage. This remains a deployment constraint, not completed availability evidence. Source: https://render.com/docs/free and https://render.com/docs/disks (checked 5 December 2026).
+
+The full image passed 35 tests. Regression testing found that rollback attempted to read the damaged serving pointer while preserving a fallback; the fix skips remembering the failed pointer during rollback and holds the registry lock through recovery. Separate-container tests recover an original accepted receipt after a simulated lost response without changing the stored payload or double-counting acceptance.
+
+Alertmanager initially could not read the private webhook because the file was mode 600 under a mode 700 directory. A supplementary group and directory/file modes 750/640 allow the non-root process to read the read-only secret mount. A real Prometheus service-down alert subsequently produced one Slack notification with zero notification failures. Webhooks remain outside source and are also supplied through the encrypted GitHub repository secret.

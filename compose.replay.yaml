@@ -1,0 +1,28 @@
+# One backend containing the prediction API, autonomous replay worker and training.
+name: nvda-replay
+services:
+  backend:
+    image: nvda-replay:local
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        SOURCE_COMMIT: ${SOURCE_COMMIT:-local}
+    env_file: .env
+    environment:
+      PORT: "8000"
+      EVIDENCE_PATH: /evidence
+      DATASET_PATH: /data/nvda.csv
+    ports:
+      - "${REPLAY_PORT:-8001}:8000"
+    volumes:
+      - replay-evidence:/evidence
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      start_period: 30s
+      retries: 5
+volumes:
+  replay-evidence:

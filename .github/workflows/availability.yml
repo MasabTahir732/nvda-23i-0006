@@ -1,0 +1,25 @@
+name: Public backend availability evidence
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 * * * *'
+permissions:
+  contents: read
+jobs:
+  probe:
+    if: vars.PUBLIC_SERVICE_URL != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - name: Probe health and readiness
+        env:
+          PUBLIC_SERVICE_URL: ${{ vars.PUBLIC_SERVICE_URL }}
+        run: python3 scripts/check_availability.py --url "$PUBLIC_SERVICE_URL"
+      - name: Preserve measured evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: availability-${{ github.run_id }}
+          path: evidence/availability.jsonl
+          retention-days: 14

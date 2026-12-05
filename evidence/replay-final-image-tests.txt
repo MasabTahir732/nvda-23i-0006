@@ -1,0 +1,48 @@
+/usr/local/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_canonical_hash_preserves_received_number_types_and_duplicate_order (test_data.DataTests.test_canonical_hash_preserves_received_number_types_and_duplicate_order) ... ok
+test_canonical_hash_rejects_nan (test_data.DataTests.test_canonical_hash_rejects_nan) ... ok
+test_csv_validation_and_exact_integer_volume (test_data.DataTests.test_csv_validation_and_exact_integer_volume) ... ok
+test_duplicate_and_reversed_dates (test_data.DataTests.test_duplicate_and_reversed_dates) ... ok
+test_empty_and_missing_fields (test_data.DataTests.test_empty_and_missing_fields) ... ok
+test_features_are_invariant_to_future_data (test_data.DataTests.test_features_are_invariant_to_future_data) ... ok
+test_insufficient_history_has_no_examples (test_data.DataTests.test_insufficient_history_has_no_examples) ... ok
+test_invalid_data_is_rejected_not_repaired (test_data.DataTests.test_invalid_data_is_rejected_not_repaired) ... ok
+test_invalid_middle_row_cannot_bridge_labels (test_data.DataTests.test_invalid_middle_row_cannot_bridge_labels) ... ok
+test_last_row_is_unlabeled_and_targets_are_next_sessions (test_data.DataTests.test_last_row_is_unlabeled_and_targets_are_next_sessions) ... ok
+test_tie_is_down (test_data.DataTests.test_tie_is_down) ... ok
+test_valid_and_weekend_gaps (test_data.DataTests.test_valid_and_weekend_gaps) ... ok
+test_zero_volume_allowed_and_features_finite (test_data.DataTests.test_zero_volume_allowed_and_features_finite) ... ok
+test_blocked_retraining_resumes_after_restart_and_promoted_model_serves (test_lifecycle.LifecycleTests.test_blocked_retraining_resumes_after_restart_and_promoted_model_serves) ... /usr/local/lib/python3.14/site-packages/mlflow/store/tracking/sqlalchemy_store.py:356: SADeprecationWarning: The ``noload`` loader strategy is deprecated and will be removed in a future release.  This option produces incorrect results by returning ``None`` for related items. (deprecated since: 2.1)
+  sqlalchemy.orm.configure_mappers()
+2026/12/05 08:22:45 INFO mlflow.store.db.utils: Creating initial MLflow database tables...
+2026/12/05 08:22:45 INFO mlflow.store.db.utils: Updating database tables
+ok
+test_evidence_receipt_recovery_uses_identical_payload_after_restart (test_lifecycle.LifecycleTests.test_evidence_receipt_recovery_uses_identical_payload_after_restart) ... ok
+test_new_events_are_submitted_while_retraining_is_running (test_lifecycle.LifecycleTests.test_new_events_are_submitted_while_retraining_is_running) ... ok
+test_rollback_recovers_corrupt_artifact_and_survives_restart (test_lifecycle.LifecycleTests.test_rollback_recovers_corrupt_artifact_and_survives_restart) ... ok
+test_rollback_recovers_corrupt_serving_pointer (test_lifecycle.LifecycleTests.test_rollback_recovers_corrupt_serving_pointer) ... ok
+test_baseline_uses_only_matured_labels_and_last_60 (test_model.ModelTests.test_baseline_uses_only_matured_labels_and_last_60) ... ok
+test_boundary_label_is_purged (test_model.ModelTests.test_boundary_label_is_purged) ... ok
+test_holdout_changes_cannot_change_selection_or_fit_and_model_reloads (test_model.ModelTests.test_holdout_changes_cannot_change_selection_or_fit_and_model_reloads) ... ok
+test_metrics_direction_ties_and_single_class (test_model.ModelTests.test_metrics_direction_ties_and_single_class) ... ok
+test_small_training_data_rejected (test_model.ModelTests.test_small_training_data_rejected) ... ok
+test_filters_nvda_without_mutating_source (test_prepare_data.PreparationTests.test_filters_nvda_without_mutating_source) ... ok
+test_snapshot_cutoff_and_empty_or_invalid_cutoff (test_prepare_data.PreparationTests.test_snapshot_cutoff_and_empty_or_invalid_cutoff) ... ok
+test_source_cannot_be_overwritten (test_prepare_data.PreparationTests.test_source_cannot_be_overwritten) ... ok
+test_unsafe_extraction_preserves_existing_output (test_prepare_data.PreparationTests.test_unsafe_extraction_preserves_existing_output) ... ok
+test_historical_and_posted_bars_use_same_model (test_render_api.RenderApiTests.test_historical_and_posted_bars_use_same_model) ... ok
+test_short_or_invalid_snapshot_is_rejected (test_render_api.RenderApiTests.test_short_or_invalid_snapshot_is_rejected) ... ok
+test_distribution_and_matured_performance_drift (test_runtime.RuntimeTests.test_distribution_and_matured_performance_drift) ... ok
+test_drift_gate_and_real_retraining_promotes_then_rejects (test_runtime.RuntimeTests.test_drift_gate_and_real_retraining_promotes_then_rejects) ... 2026/12/05 08:22:47 INFO mlflow.store.db.utils: Creating initial MLflow database tables...
+2026/12/05 08:22:47 INFO mlflow.store.db.utils: Updating database tables
+ok
+test_four_key_config_and_partial_credentials (test_runtime.RuntimeTests.test_four_key_config_and_partial_credentials) ... ok
+test_invalid_snapshot_abstains_and_archives_received_data (test_runtime.RuntimeTests.test_invalid_snapshot_abstains_and_archives_received_data) ... ok
+test_offline_api_boot_and_required_routes (test_runtime.RuntimeTests.test_offline_api_boot_and_required_routes) ... ok
+test_restart_retries_identical_payload_and_counts_acceptance_once (test_runtime.RuntimeTests.test_restart_retries_identical_payload_and_counts_acceptance_once) ... ok
+
+----------------------------------------------------------------------
+Ran 35 tests in 5.142s
+
+OK

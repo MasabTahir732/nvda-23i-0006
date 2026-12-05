@@ -7,6 +7,7 @@ from datetime import datetime, timezone
 import hashlib
 import json
 import os
+import pickle
 from pathlib import Path
 import sqlite3
 import threading
@@ -201,28 +202,31 @@ class Registry:
                 raise ValueError("serving model checksum mismatch")
             return manifest, joblib.load(path)
 
-    def promote(self, manifest):
+    def promote(self, manifest, *, remember_previous=True):
         with self.lock:
             path = ROOT / manifest["model_path"]
             if hashlib.sha256(path.read_bytes()).hexdigest() != manifest["model_sha256"]:
                 raise ValueError("candidate checksum mismatch")
             joblib.load(path)
-            if self.pointer.exists():
+            if remember_previous and self.pointer.exists():
                 self.store.set("previous_model", json.loads(self.pointer.read_text(encoding="utf-8")))
             temporary = self.pointer.with_suffix(".tmp")
             temporary.write_text(encode(manifest), encoding="utf-8")
             temporary.replace(self.pointer)
 
     def safe_load(self):
-        try:
-            return self.load()
-        except (OSError, ValueError, EOFError):
-            previous = self.store.get("previous_model")
-            if previous:
-                self.promote(previous)
-                self.store.trace("PROMOTE", "ROLLBACK", model=previous["model_version"], reason="load failure")
+        # Keep validation and rollback under the same lock as model promotion.
+        with self.lock:
+            try:
                 return self.load()
-            raise
+            except (OSError, ValueError, EOFError, KeyError, TypeError, pickle.UnpicklingError):
+                previous = self.store.get("previous_model")
+                if previous:
+                    # The failed pointer/artifact must not overwrite the fallback.
+                    self.promote(previous, remember_previous=False)
+                    self.store.trace("PROMOTE", "ROLLBACK", model=previous["model_version"], reason="load failure")
+                    return self.load()
+                raise
 
 
 class Agent:

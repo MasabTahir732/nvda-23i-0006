@@ -1,6 +1,40 @@
 # Project status
 
-Last updated: 2026-12-05 (Asia/Karachi). This is the running checklist; update it after every verified milestone. Overall assignment progress is an estimate of **65%**, not a grading claim. The Render prediction demo is separately tracked below.
+Last updated: 2026-12-05 (Asia/Karachi). This is the running checklist; update it after every verified milestone. Overall assignment progress is an estimate of **80%**, not a grading claim. The Render prediction demo is separately tracked below.
+
+
+## Latest verified delivery checkpoint
+
+- Full replay image `nvda-replay:local` built successfully. Its own packaged source passed **35 tests**; see `evidence/replay-final-image-tests.txt`.
+- Added blocked-retraining/resumption, concurrent event serving, evidence receipt recovery, corrupt-artifact rollback and corrupt-pointer rollback regression tests. Fixed rollback to preserve the valid fallback and serialize promotion/rollback with one lock.
+- Three separate containers sharing a named volume proved pending-payload survival, identical retry after a lost receipt, one accepted count, and retained receipts/raw snapshots. See `evidence/replay-container-persistence.json`.
+- Prometheus/Grafana/Alertmanager/MLflow containers started. The private webhook's group access was corrected; Alertmanager recorded one Slack notification and zero failures afterward (`evidence/slack-delivery-after-fix.json`).
+- GitHub authentication verified as `MasabTahir732`; `SLACK_WEBHOOK_URL` stored as an encrypted repository Actions secret. The populated local `.env.example` edit is excluded from publication; the tracked public template remains the existing blank template.
+- README now documents implemented behavior, a planning table, evaluation setup and deployment commands. `submission.json` is present. `challenge.md` awaits the actual individualized instructor prompt.
+- GitHub CI/image publication and the public Render URL are the next external verification steps; no completed public deployment or week of availability is claimed here.
+
+## Current delivery stages (WSL checkpoint, 5 December 2026)
+
+Teacher clarification: deploy a live backend prediction service. The sequence below tracks that delivery while preserving the full assignment checklist.
+
+| Delivery stage | Work | Status |
+|---|---|---|
+| A. Backend Docker image | Build `Dockerfile.render`, standalone Compose, prediction checks and restart/model reload | **Verified locally.** Image `nvda-backend:local`; 18 data/model tests; 12 HTTP checks passed both before and after restart. Backend running on http://localhost:8000. |
+| B. Drift and retraining verification/integration | Verify blocked retraining resumes, rollback and predictions during training; connect lifecycle to the backend used for replay | **Verified locally.** Full replay image passes 35 tests and separate-container receipt recovery. `render.yaml` now selects the full backend. |
+| C. Public backend deployment | Deploy the intended backend, record URL, verify health/docs/prediction and model identity | Pending. Existing Render configuration targets the lightweight prediction service. |
+| D. CI/CD | Automated tests/build, versioned published image and successful run evidence | Pending. |
+| E. Assignment closeout | Remaining monitoring/Slack/replay checks, individualized exercise, prompt audit, submission.json and final SHA | Pending; instructor credentials and exercise supplied later. |
+
+Stage A commands:
+
+```bash
+docker compose -f compose.backend.yaml up --build -d
+python3 scripts/verify_backend.py
+```
+
+Evidence: `evidence/backend-docker-verification.json`, `evidence/backend-unit-tests.txt`, and `evidence/backend-http-{before,after}-restart.json`. This proves local saved-model serving and model reload; it does not prove public availability, receipt persistence or autonomous replay.
+
+Drift policy already in `src/adaptation.py`: compare 30 recent feature rows against 120 reference rows; trigger when at least two of return, volatility and log-volume have KS > 0.30 and p < 0.01. Performance drift needs 30 matured outcomes with excess Brier > 0.05. Retraining is queued in a background executor. Candidates require at least 120 labeled rows and a 30-row chronological quality gate; candidate Brier must beat or match the baseline and improve on the incumbent by at least 0.005. Passing candidates replace the serving model; rejected candidates retain it. Blocked-resume and rollback code exist but still need focused verification.
 
 ## What the instructor requires and what exists
 
@@ -12,17 +46,17 @@ Last updated: 2026-12-05 (Asia/Karachi). This is the running checklist; update i
 | 4. Replay API | Inspection routes, autonomous instructor replay, exact retry and receipts | FastAPI, SQLite pending decisions, snapshot archives, mock replay tests; 28 tests passed before Render changes | Live instructor API test; event/deadline edge checks; durable cloud deployment |
 | 5. Drift/lifecycle | Measured drift, actual retraining, quality gate, promotion and fallback | Drift and synthetic passing/rejected adaptation tests exist | Blocked-resume, rollback and replay cutoff verification; live evidence |
 | 6. Monitoring/Slack | Persistent full stack, Prometheus/Grafana, actual Slack alert | Five-service Compose, dashboard, rules, ignored private webhook file configured; `evidence/stage-6.md` | Full Compose boot, redacted Slack alert receipt, restart persistence |
-| 7. Cloud/CI | Published image, accessible service for assessment, CI and restart evidence | Own GitHub repo `MasabTahir732/nvda-23i-0006` created and pushed; Render Free Docker backend definition and prediction demo prepared | Finished image build/test, Render deployment URL, live checks, CI/image publication and one-week evidence |
+| 7. Cloud/CI | Published image, accessible service for assessment, CI and restart evidence | Own GitHub repo `MasabTahir732/nvda-23i-0006` created and pushed; Render Free Docker backend definition and prediction demo prepared | Public deployment URL, live checks and CI/image publication; local image build/test now verified |
 | 8. Submission | Exercise, final audit, `submission.json`, final SHA | Requirements mapped in README | Instructor exercise, challenge.md, full prompt/evidence audit and submission file |
 
 ## Render Free prediction demo
 
 - Scope: one public Docker web service for `/health`, `/ready`, `/predict` (GET historical example and POST caller-supplied NVDA bars), and `/docs`. It loads the verified packaged model directly and does not require Prometheus, Grafana, MLflow server or instructor credentials.
-- Added: `Dockerfile.render`, `render.yaml`, `requirements-serving.txt`, `src/render_api.py`, and focused API tests. The image build is in progress at this checkpoint; the local network has interrupted Python wheel downloads, which pip is resuming.
+- Added: `Dockerfile.render`, `render.yaml`, `requirements-serving.txt`, `src/render_api.py`, and focused API tests. The image was successfully built and started in WSL; see the current delivery stages and Docker verification evidence above.
 - Local API check: GET `/predict` returned `200`, `as_of=2018-02-07`, `model_version=nvda-7229fea7841b`, `probability_up=0.6306845580768223`, and `direction=UP`. This is a fixed **historical example**, never a current stock forecast.
 - Hosting limits: Render Free sleeps after 15 minutes without inbound traffic, may take about one minute to wake, and loses local writes on restart. It cannot independently satisfy continuous instructor polling, durable receipts or the original full-stack monitoring rubric. The original Compose design remains for those requirements.
 - Tests: `python -m unittest discover -s tests -q` passed 30 tests. `render.yaml` parses and declares exactly one Free service; the packaged DVC data hash and model path match the manifest.
-- Next checks: complete image build; run the image via WSL Docker; test `/ready`, GET and POST `/predict`; deploy the `render.yaml` Blueprint on Render Free. Deployment has not happened yet.
+- Local image build, health/readiness, GET and POST predictions, invalid-input rejection, and restart/model reload are verified. Public deployment has not happened yet. Drift/retraining integration is a separate next stage.
 
 ## Secrets and identity
 
